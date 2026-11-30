@@ -149,7 +149,7 @@
     /*-------------------
       Status View
     --------------------*/
-    --status-view-background: hsl(var(--hsl-neutral-100) / 60%);
+    --status-view-background: transparent;
     --status-view-border-top: 1px solid hsl(var(--hsl-neutral-300) / 50%);
 
     /*-------------------
@@ -271,7 +271,7 @@
   :root:has(body.acrylic-window) {
     --page-background: transparent;
     --sidebar-background: hsl(var(--hsl-neutral-200) / 30%);
-    --status-view-background: hsl(var(--hsl-neutral-100) / 30%);
+    --status-view-background: transparent;
     --note-list-bar-background: hsl(var(--hsl-neutral-100) / 70%);
     --editor-background: hsl(var(--hsl-neutral-50) / 90%);
     --inline-dropdown-menu-background: hsl(var(--hsl-neutral-50));

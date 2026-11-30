@@ -874,7 +874,7 @@
   "--note-search-bar-background": "transparent",
   "--note-search-bar-input-border": "1px solid hsl(227.6deg 23.61% 71.76% / 10%)",
   "--note-search-bar-input-background": "hsl(240deg 22.73% 8.63%)",
-  "--status-view-background": "hsl(240deg 21.05% 14.9% / 50%)",
+  "--status-view-background": "transparent",
   "--status-view-text-color": "hsl(226.7deg 35.29% 80%)",
   "--status-view-detail-color": "hsl(229.7deg 12.78% 55.49%)",
   "--status-view-border-top": "1px solid hsl(227.6deg 23.61% 71.76% / 10%)",

@@ -215,7 +215,7 @@
     /*-------------------
       Status View
     --------------------*/
-    --status-view-background: hsl(var(--kanagawa-sumiInk4) / 40%);
+    --status-view-background: transparent;
     --status-view-text-color: hsl(var(--kanagawa-oldWhite) / 70%);
     --status-view-border-top: 1px solid hsl(var(--kanagawa-sumiInk4));
 
