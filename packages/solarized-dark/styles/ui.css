@@ -143,7 +143,7 @@
     /*-------------------
       Status View
     --------------------*/
-    --status-view-background: hsl(var(--hsl-neutral-800) / 30%);
+    --status-view-background: transparent;
     --status-view-border-top: 1px solid hsl(var(--hsl-neutral-700));
 
     /*-------------------
