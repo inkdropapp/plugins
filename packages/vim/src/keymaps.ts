@@ -1,4 +1,4 @@
-import { Vim } from '@replit/codemirror-vim'
+import { CodeMirror, Vim } from '@replit/codemirror-vim'
 
 import { getEnv } from './env'
 
@@ -17,3 +17,14 @@ Vim.defineAction('toggle-inline-code', cm => {
   getEnv().commands.dispatch(cm.getWrapperElement(), 'core:toggle-inline-code')
 })
 Vim.mapCommand('`', 'action', 'toggle-inline-code', {}, { context: 'visual' })
+
+Vim.defineAction('toggle-preview', cm => {
+  getEnv().commands.dispatch(cm.getWrapperElement(), 'view:toggle-preview')
+})
+Vim.defineAction('toggle-side-by-side', cm => {
+  getEnv().commands.dispatch(cm.getWrapperElement(), 'view:toggle-side-by-side')
+})
+if (!CodeMirror.isMac) {
+  Vim.mapCommand('<C-e>', 'action', 'toggle-preview', {}, {})
+  Vim.mapCommand('<C-p>', 'action', 'toggle-side-by-side', {}, {})
+}
