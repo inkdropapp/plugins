@@ -1,8 +1,5 @@
-import fs from 'fs'
-import path from 'path'
-
 import type { Environment, ModelNote } from '@inkdropapp/types'
-import { exportUtils, logger, models } from 'inkdrop'
+import { exportUtils, logger, models, path } from 'inkdrop'
 
 import { errorMessage } from './notify-failure.js'
 
@@ -149,7 +146,7 @@ async function exportBook(
   )
   const notes = rows.flatMap(row => ('doc' in row ? [row.doc] : []))
 
-  if (!fs.existsSync(pathToSave)) fs.mkdirSync(pathToSave)
+  await env.fs.mkdir(pathToSave, { recursive: true })
   for (const note of notes) {
     await exportUtils.exportNoteAsHtml(note, pathToSave)
   }
