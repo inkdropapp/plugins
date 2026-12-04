@@ -14,6 +14,12 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/telescope-themes"
   },
+  "files": [
+    "keymaps",
+    "lib",
+    "menus",
+    "styles"
+  ],
   "main": "./lib/index",
   "scripts": {
     "dev": "tsdown --watch",

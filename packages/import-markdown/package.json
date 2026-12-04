@@ -9,6 +9,11 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/import-markdown"
   },
+  "files": [
+    "lib",
+    "menus",
+    "styles"
+  ],
   "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",

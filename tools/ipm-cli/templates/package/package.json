@@ -6,6 +6,7 @@
   "keywords": [],
   "repository": "https://github.com/__package-author__/inkdrop-__package-name__",
   "license": "MIT",
+  "files": ["keymaps", "lib", "menus", "styles"],
   "styleSheets": ["__package-name__.css"],
   "engines": { "inkdrop": "^6.1.3" },
   "scripts": {

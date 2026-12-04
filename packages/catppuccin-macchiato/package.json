@@ -15,6 +15,10 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/catppuccin-macchiato"
   },
+  "files": [
+    "styles",
+    "palette.json"
+  ],
   "scripts": {
     "prepublishOnly": "generate-palette"
   },

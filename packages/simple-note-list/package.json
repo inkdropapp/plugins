@@ -9,6 +9,10 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/simple-note-list"
   },
+  "files": [
+    "lib",
+    "styles"
+  ],
   "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",

@@ -9,6 +9,11 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/vim"
   },
+  "files": [
+    "keymaps",
+    "lib",
+    "styles"
+  ],
   "main": "./lib/index",
   "scripts": {
     "dev": "tsdown --watch",

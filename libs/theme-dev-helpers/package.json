@@ -21,6 +21,7 @@
     "bin",
     "dist",
     "src",
+    "!src/**/*.test.ts",
     "index.html",
     "vite.config.ts",
     "tsconfig.json"

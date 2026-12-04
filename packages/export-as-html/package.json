@@ -7,6 +7,10 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/export-as-html"
   },
+  "files": [
+    "lib",
+    "menus"
+  ],
   "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",

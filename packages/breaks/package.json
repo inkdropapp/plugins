@@ -9,6 +9,10 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/breaks"
   },
+  "files": [
+    "lib",
+    "README-mobile.md"
+  ],
   "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",

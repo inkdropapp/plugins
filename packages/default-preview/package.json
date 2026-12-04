@@ -8,6 +8,10 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/default-preview"
   },
+  "files": [
+    "styles",
+    "palette.json"
+  ],
   "scripts": {
     "prepublishOnly": "./node_modules/.bin/generate-palette"
   },

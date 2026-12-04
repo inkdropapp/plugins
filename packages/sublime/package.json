@@ -14,6 +14,9 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/sublime"
   },
+  "files": [
+    "keymaps"
+  ],
   "engines": {
     "inkdrop": "^6.1.0"
   }

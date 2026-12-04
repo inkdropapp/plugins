@@ -13,6 +13,10 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/solarized-light"
   },
+  "files": [
+    "styles",
+    "palette.json"
+  ],
   "type": "module",
   "scripts": {
     "prepublishOnly": "./node_modules/.bin/generate-palette"

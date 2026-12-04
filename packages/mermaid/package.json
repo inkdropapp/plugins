@@ -12,6 +12,11 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/mermaid"
   },
+  "files": [
+    "lib",
+    "styles",
+    "README-mobile.md"
+  ],
   "main": "./lib/index",
   "scripts": {
     "dev": "pnpm copy-styles && tsdown --watch",

@@ -9,6 +9,11 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/math"
   },
+  "files": [
+    "lib",
+    "styles",
+    "README-mobile.md"
+  ],
   "main": "./lib/index",
   "scripts": {
     "dev": "pnpm generate-css && tsdown --watch",

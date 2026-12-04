@@ -13,6 +13,9 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/embed-youtube"
   },
+  "files": [
+    "lib"
+  ],
   "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",

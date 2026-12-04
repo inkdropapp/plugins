@@ -16,6 +16,10 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/kanagawa-lotus"
   },
+  "files": [
+    "styles",
+    "palette.json"
+  ],
   "type": "module",
   "scripts": {
     "prepublishOnly": "generate-palette"

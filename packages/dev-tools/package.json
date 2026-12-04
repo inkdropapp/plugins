@@ -9,6 +9,10 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/dev-tools"
   },
+  "files": [
+    "lib",
+    "menus"
+  ],
   "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",

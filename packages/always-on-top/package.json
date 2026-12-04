@@ -9,6 +9,11 @@
     "url": "https://github.com/inkdropapp/plugins.git",
     "directory": "packages/always-on-top"
   },
+  "files": [
+    "lib",
+    "menus",
+    "styles"
+  ],
   "main": "./lib/index",
   "scripts": {
     "dev": "tsdown --watch",
