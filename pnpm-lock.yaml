@@ -255,8 +255,8 @@ importers:
         version: 1.13.0
     devDependencies:
       '@inkdropapp/css':
-        specifier: ^0.10.1
-        version: 0.10.4
+        specifier: ^0.12.0
+        version: 0.12.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -279,8 +279,8 @@ importers:
         specifier: ^0.7.8
         version: 0.7.8
       '@inkdropapp/css':
-        specifier: ^0.11.1
-        version: 0.11.1
+        specifier: ^0.12.0
+        version: 0.12.0
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.3.1(vite@8.4.1(@types/node@26.6.11))
@@ -1105,11 +1105,8 @@ packages:
   '@inkdropapp/base-ui-theme@0.7.8':
     resolution: {integrity: sha512-s3O/MVfC4qvJ6Gr5lbUCn4X1hNfljH1VnbkRNj5G4QqtXFmChcmy/wcCnkrsBNtLJVClcAMk6XzTzbgYuyOVMA==}
 
-  '@inkdropapp/css@0.10.4':
-    resolution: {integrity: sha512-mGBHBqJFMi+7PdICMYUVNHJsfMTFM1dBc3sU885sPmJuWhKjX8BRLaUtoDnKDlntJGUteJ+3S0cDtXQ+bp1TAg==}
-
-  '@inkdropapp/css@0.11.1':
-    resolution: {integrity: sha512-lgqgtVFVCk56zF2wnwNA7b3nEbvVajp2paZyD8x+7Ge4wJFcs6SQtmglj9lYyLzSnkQvzFO8D7ZKPKVAaktSOQ==}
+  '@inkdropapp/css@0.12.0':
+    resolution: {integrity: sha512-LjeMoodcZi6DcauYihgxZHItrnC+tTorwAY9llSRerViG5wsT+GJ/Fw0OmUSGfn74db1hcFgZ5bpDlBwkBEkHw==}
 
   '@inkdropapp/ipm@1.1.4':
     resolution: {integrity: sha512-PuHCk0wubywJaQfleIDQbNnJcCS5AgnEAouxZhEfXydqKLH5/A8/6181KfKhJDkUCNBgm9dCzirJDbRAhZAKiQ==}
@@ -2946,13 +2943,7 @@ snapshots:
 
   '@inkdropapp/base-ui-theme@0.7.8': {}
 
-  '@inkdropapp/css@0.10.4':
-    optionalDependencies:
-      inkdrop-model: 3.0.1
-    transitivePeerDependencies:
-      - ajv
-
-  '@inkdropapp/css@0.11.1':
+  '@inkdropapp/css@0.12.0':
     optionalDependencies:
       inkdrop-model: 3.0.1
     transitivePeerDependencies:
