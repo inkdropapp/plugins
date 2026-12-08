@@ -177,8 +177,8 @@ catalogs:
       specifier: ^6.7.1
       version: 6.7.6
     '@inkdropapp/types':
-      specifier: ^0.1.2
-      version: 0.1.2
+      specifier: ^0.2.0
+      version: 0.2.0
     '@types/node':
       specifier: ^26.6.5
       version: 26.6.6
@@ -332,7 +332,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -353,7 +353,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       oxfmt:
         specifier: 'catalog:'
         version: 0.79.0
@@ -416,7 +416,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -440,7 +440,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -464,7 +464,7 @@ importers:
         version: 6.7.6
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -488,7 +488,7 @@ importers:
         version: 6.7.6
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -512,7 +512,7 @@ importers:
         version: 6.7.6
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -533,7 +533,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -557,7 +557,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -581,7 +581,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -611,7 +611,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -635,7 +635,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -665,7 +665,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       date-fns:
         specifier: ^4.4.0
         version: 4.4.0
@@ -704,7 +704,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -728,7 +728,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       oxfmt:
         specifier: 'catalog:'
         version: 0.79.0
@@ -756,7 +756,7 @@ importers:
         version: link:../../libs/math
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -777,7 +777,7 @@ importers:
         version: link:../../libs/mermaid
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -816,7 +816,7 @@ importers:
         version: 0.5.2
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@marp-team/marp-core':
         specifier: ^4.4.0
         version: 4.4.0
@@ -846,7 +846,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -890,7 +890,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -917,7 +917,7 @@ importers:
         version: 6.13.1
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -938,7 +938,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       oxfmt:
         specifier: 'catalog:'
         version: 0.79.0
@@ -965,10 +965,10 @@ importers:
         version: 6.43.15
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@replit/codemirror-vim':
         specifier: ^6.4.0
-        version: 6.4.0(@codemirror/commands@6.11.1)(@codemirror/language@6.13.1)(@codemirror/search@6.7.2)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)
+        version: 6.4.0(@codemirror/commands@6.11.2)(@codemirror/language@6.13.1)(@codemirror/search@6.7.3)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)
       oxfmt:
         specifier: 'catalog:'
         version: 0.79.0
@@ -986,7 +986,7 @@ importers:
     devDependencies:
       '@inkdropapp/types':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       oxfmt:
         specifier: 'catalog:'
         version: 0.79.0
@@ -1066,14 +1066,14 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
-  '@codemirror/commands@6.11.1':
-    resolution: {integrity: sha512-O/4hG3SC1YwcmQ0d2UVNDs+AsaNWd1iHVxbTeEBuqH+6bExAiPK3iS/BvpY6rZGURALv4ZD3sIgcCmRvw3ehBg==}
+  '@codemirror/commands@6.11.2':
+    resolution: {integrity: sha512-NbH6Q9lmcXvf9s5/mMJIwL2Hjl2NEdsN/dDlezGnaFOQgNZ59dT7ndKUf21/PIjJacD/Ti2Ifi4TsBkO6WHvsg==}
 
   '@codemirror/language@6.13.1':
     resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}
 
-  '@codemirror/search@6.7.2':
-    resolution: {integrity: sha512-gUYkYhT2+n/+VGZ+8EzE5WFkYZUZYm1VOKDudIsNqh42uRVQJ0a6Yss9sdKT3MeOYfuL1N6AZA57oza0Oyr0LA==}
+  '@codemirror/search@6.7.3':
+    resolution: {integrity: sha512-pD3bONMUhzkg4+cTpk3mkh3UAveJbZ5fhqPlRhYsP7mgBPEGhyy+8aUvy7Nggsc8MlZMkS1SKGzC7iFGh4YkUw==}
 
   '@codemirror/state@6.7.6':
     resolution: {integrity: sha512-kAz+AncRtKuIknedxT1bq4XwXv4UowhbkHU1myPrtVb/jZtImWuV5BXzv5vK6i3kYACsdiZiQKFQQ5Mq7elW8w==}
@@ -1083,6 +1083,9 @@ packages:
 
   '@codemirror/view@6.43.15':
     resolution: {integrity: sha512-HHsfpqFeHyXLs983pSRe38Xajs0vFWZQ2BuX0m7Ki8w3jZ5iD8cuR3lBz2/5/X53Dhf32SBHKh6rtSTB6tKeGw==}
+
+  '@codemirror/view@6.44.2':
+    resolution: {integrity: sha512-7yxTh7+iCbxIV9QCJAVlkYjWV/TCHD0zmLIaIR3NOb47YpCWwVUuFUnHwkRC3z+8cXNgeJzrCy4QtlR3fVt5kg==}
 
   '@csstools/postcss-is-pseudo-class@5.0.3':
     resolution: {integrity: sha512-jS/TY4SpG4gszAtIg7Qnf3AS2pjcUM5SzxpApOrlndMeGhIbaTzWBzzP/IApXoNWEW7OhcjkRT48jnAUIFXhAQ==}
@@ -1129,8 +1132,8 @@ packages:
   '@inkdropapp/protocol-utils@0.5.2':
     resolution: {integrity: sha512-vNaiRofWfXQwuD4f9xCJyiGgSyul1mcOozGI9/Rf5RONAbbaWtKjt9ZGOuhjPxth+YktMk0y8SRNy2a0uGpecQ==}
 
-  '@inkdropapp/types@0.1.2':
-    resolution: {integrity: sha512-Ix7TFFDCgAUE9dREZENNQ+VKHmvB9yksTCF89UXZZD691YLbKgPJimC9l9qwIaYsh8RY1I3bRzydLnyUbuBYBg==}
+  '@inkdropapp/types@0.2.0':
+    resolution: {integrity: sha512-lQomhTZErADAe6BnfQS/DuA2gAUmhp37Eqp0Zm/2sGm4VTe8D+mY1a7Y4o1BDSkFB0W19cOAPXdhdyPWI46QGw==}
 
   '@isaacs/fs-minipass@4.0.1':
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
@@ -1146,14 +1149,14 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lezer/common@1.5.5':
-    resolution: {integrity: sha512-Pw7PVCndruF1pb3ebCxpSVpkMHSDjwRCLcTRw+RizUKco5QbWylwq2g4lnG/RYN7yTTQDXE9F77MwtkAyphrjg==}
+  '@lezer/common@1.5.7':
+    resolution: {integrity: sha512-3+3PN+M/3xSjrlQz8/wBPOl+JYGJ+G37ZszHfnhphFwj41qPUPxsz4WEic3ZyVpL23rX1qefaGqz0lA7jGUqwg==}
 
   '@lezer/highlight@1.2.5':
     resolution: {integrity: sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==}
 
-  '@lezer/lr@1.4.12':
-    resolution: {integrity: sha512-On9HU4oMMiHPMkQDgoTnGahjgG5n/MkN38CgG77sMraKLL+3JBbeQNi1FcCXV9QRqwF9/BUXP3caHyJC1fBOTQ==}
+  '@lezer/lr@1.4.13':
+    resolution: {integrity: sha512-Ez6qF9rXdnR/7hTcA6kHq1uTcPV+17hyUFjiHBVYNi0a81TgbkC0SwiNvxcuUMkvX7phuhTHo+QAXh9L2kjGdg==}
 
   '@marijn/find-cluster-break@1.0.4':
     resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
@@ -2023,8 +2026,8 @@ packages:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  brace-expansion@5.0.13:
-    resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
+  brace-expansion@5.1.2:
+    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
     engines: {node: 20 || >=22}
 
   bundle-name@4.1.1:
@@ -2098,8 +2101,8 @@ packages:
   cssfilter@0.0.10:
     resolution: {integrity: sha512-FAaLDaplstoRsDR8XGYH51znUN0UY7nMc6Z9/fvE8EXGwvJE9hu7W2vHwx1+bd6gCYnln9nLbzxFTrcO9YQDZw==}
 
-  csstype@3.2.3:
-    resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+  csstype@3.2.4:
+    resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
   date-fns@4.4.0:
     resolution: {integrity: sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==}
@@ -2452,8 +2455,8 @@ packages:
   lodash.kebabcase@4.1.1:
     resolution: {integrity: sha512-N8XRTIMMqqDgSy4VLKPnJ/+hpGZN+PHQiJnSenYqPaVV/NCqEogTnAdZLQiGKhxX+JCs8waWq2t1XHWKOmlY8g==}
 
-  lru-cache@11.5.3:
-    resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
+  lru-cache@11.5.4:
+    resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
     engines: {node: 20 || >=22}
 
   magic-string@1.4.5:
@@ -2752,8 +2755,8 @@ packages:
     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
     engines: {node: '>=12'}
 
-  style-mod@4.1.4:
-    resolution: {integrity: sha512-XXWIQt633/EpAFx8aZDOTjBzrCaGmhvEQlQo6MVPfa2OzO2cWo+4hV9h+6UkHYlXGfy+ODXKUdP7Pthmcu5ATw==}
+  style-mod@4.1.5:
+    resolution: {integrity: sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg==}
 
   tar@7.5.23:
     resolution: {integrity: sha512-lkukzdoGngZHJZXxW4S/E4Fp9ghTDlyZXrQGRNoJ/LXvDKcXUTq2sg5yQe74po7Voea6n/IN09+wE/QvJMiifA==}
@@ -3035,27 +3038,27 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
-  '@codemirror/commands@6.11.1':
+  '@codemirror/commands@6.11.2':
     dependencies:
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
-      '@lezer/common': 1.5.5
+      '@codemirror/view': 6.44.2
+      '@lezer/common': 1.5.7
 
   '@codemirror/language@6.13.1':
     dependencies:
       '@codemirror/state': 6.7.6
       '@codemirror/streamparser': 6.0.0
-      '@codemirror/view': 6.43.15
-      '@lezer/common': 1.5.5
+      '@codemirror/view': 6.44.2
+      '@lezer/common': 1.5.7
       '@lezer/highlight': 1.2.5
-      '@lezer/lr': 1.4.12
-      style-mod: 4.1.4
+      '@lezer/lr': 1.4.13
+      style-mod: 4.1.5
 
-  '@codemirror/search@6.7.2':
+  '@codemirror/search@6.7.3':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.44.2
       crelt: 1.0.7
 
   '@codemirror/state@6.7.6':
@@ -3068,7 +3071,14 @@ snapshots:
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7
-      style-mod: 4.1.4
+      style-mod: 4.1.5
+      w3c-keyname: 2.2.8
+
+  '@codemirror/view@6.44.2':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      crelt: 1.0.7
+      style-mod: 4.1.5
       w3c-keyname: 2.2.8
 
   '@csstools/postcss-is-pseudo-class@5.0.3(postcss@8.5.33)':
@@ -3137,13 +3147,13 @@ snapshots:
     dependencies:
       query-string: 9.5.1
 
-  '@inkdropapp/types@0.1.2':
+  '@inkdropapp/types@0.2.0':
     dependencies:
-      '@codemirror/commands': 6.11.1
+      '@codemirror/commands': 6.11.2
       '@codemirror/language': 6.13.1
-      '@codemirror/search': 6.7.2
+      '@codemirror/search': 6.7.3
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.44.2
       '@types/event-kit': 2.4.4
       '@types/react': 19.3.0
       glob: 13.0.7
@@ -3165,15 +3175,15 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lezer/common@1.5.5': {}
+  '@lezer/common@1.5.7': {}
 
   '@lezer/highlight@1.2.5':
     dependencies:
-      '@lezer/common': 1.5.5
+      '@lezer/common': 1.5.7
 
-  '@lezer/lr@1.4.12':
+  '@lezer/lr@1.4.13':
     dependencies:
-      '@lezer/common': 1.5.5
+      '@lezer/common': 1.5.7
 
   '@marijn/find-cluster-break@1.0.4': {}
 
@@ -3389,11 +3399,11 @@ snapshots:
 
   '@replit/codemirror-vim-core@0.1.0': {}
 
-  '@replit/codemirror-vim@6.4.0(@codemirror/commands@6.11.1)(@codemirror/language@6.13.1)(@codemirror/search@6.7.2)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)':
+  '@replit/codemirror-vim@6.4.0(@codemirror/commands@6.11.2)(@codemirror/language@6.13.1)(@codemirror/search@6.7.3)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)':
     dependencies:
-      '@codemirror/commands': 6.11.1
+      '@codemirror/commands': 6.11.2
       '@codemirror/language': 6.13.1
-      '@codemirror/search': 6.7.2
+      '@codemirror/search': 6.7.3
       '@codemirror/state': 6.7.6
       '@codemirror/view': 6.43.15
       '@replit/codemirror-vim-core': 0.1.0
@@ -3534,7 +3544,7 @@ snapshots:
 
   '@types/react@19.3.0':
     dependencies:
-      csstype: 3.2.3
+      csstype: 3.2.4
 
   '@types/ungap__structured-clone@1.2.0': {}
 
@@ -3694,7 +3704,7 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  brace-expansion@5.0.13:
+  brace-expansion@5.1.2:
     dependencies:
       balanced-match: 4.0.4
 
@@ -3749,7 +3759,7 @@ snapshots:
 
   cssfilter@0.0.10: {}
 
-  csstype@3.2.3: {}
+  csstype@3.2.4: {}
 
   date-fns@4.4.0: {}
 
@@ -4008,7 +4018,7 @@ snapshots:
 
   lodash.kebabcase@4.1.1: {}
 
-  lru-cache@11.5.3: {}
+  lru-cache@11.5.4: {}
 
   magic-string@1.4.5:
     dependencies:
@@ -4078,7 +4088,7 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.0.13
+      brace-expansion: 5.1.2
 
   minipass@7.1.3: {}
 
@@ -4155,7 +4165,7 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.5.3
+      lru-cache: 11.5.4
       minipass: 7.1.3
 
   pele@1.13.0: {}
@@ -4363,7 +4373,7 @@ snapshots:
     dependencies:
       ansi-regex: 6.6.0
 
-  style-mod@4.1.4: {}
+  style-mod@4.1.5: {}
 
   tar@7.5.23:
     dependencies:
