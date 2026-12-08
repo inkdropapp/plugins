@@ -1,6 +1,14 @@
 .simple-note-list-item-view.note-list-item-view {
   padding: 2px 0px 6px 8px;
 
+  > .unread-indicator {
+    top: 10px;
+  }
+
+  &.unread .content .header:first-child {
+    margin-right: 26px;
+  }
+
   .content {
     .notebook {
       margin: 4px 6px -2px 0;

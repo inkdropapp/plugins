@@ -1,14 +1,16 @@
-import type { IInkdropPlugin } from '@inkdropapp/types'
+import type { Environment, IInkdropPlugin } from '@inkdropapp/types'
 
+import { setEnv } from './env'
 import { registerAsNoteListItemView, unregisterAsNoteListItemView } from './note-list-item-view'
 
 class SimpleNoteListPlugin implements IInkdropPlugin {
-  activate() {
-    registerAsNoteListItemView()
+  activate(env: Environment) {
+    setEnv(env)
+    registerAsNoteListItemView(env)
   }
 
-  deactivate() {
-    unregisterAsNoteListItemView()
+  deactivate(env: Environment) {
+    unregisterAsNoteListItemView(env)
   }
 }
 

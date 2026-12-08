@@ -1,10 +1,13 @@
-import type { NoteSearchHighlights } from '@inkdropapp/types'
+import type { Environment, NoteSearchHighlights } from '@inkdropapp/types'
 import classNames from 'classnames'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import type { Note, TemplateBookId } from 'inkdrop-model'
 import type React from 'react'
 import { useCallback, useState } from 'react'
+
+import { getEnv } from './env'
+import { useNoteUnread } from './use-note-unread'
 
 dayjs.extend(relativeTime)
 
@@ -27,19 +30,16 @@ interface SimpleNoteListItemViewProps {
 // The components below come from Inkdrop's component registry, looked up on each render so
 // other plugins can replace them; they are not created in render.
 /* oxlint-disable react/static-components */
-export default function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
-  const StreamlineIcon = inkdrop.components.getComponentClass('StreamlineIcon')!
-  const NoteStatusIcon = inkdrop.components.getComponentClass('NoteStatusIcon')!
-  const HighlightedText = inkdrop.components.getComponentClass('HighlightedText')!
-  const NoteListItemSummaryView = inkdrop.components.getComponentClass('NoteListItemSummaryView')!
-  const NoteListItemShareStatusView = inkdrop.components.getComponentClass(
-    'NoteListItemShareStatusView'
-  )!
-  const TaskProgressView = inkdrop.components.getComponentClass('TaskProgressView')!
-  const TagList = inkdrop.components.getComponentClass('TagList')!
-  const NoteListItemNotebookLabel = inkdrop.components.getComponentClass(
-    'NoteListItemNotebookLabel'
-  )
+export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
+  const { components } = getEnv()
+  const StreamlineIcon = components.getComponentClass('StreamlineIcon')!
+  const NoteStatusIcon = components.getComponentClass('NoteStatusIcon')!
+  const HighlightedText = components.getComponentClass('HighlightedText')!
+  const NoteListItemSummaryView = components.getComponentClass('NoteListItemSummaryView')!
+  const NoteListItemShareStatusView = components.getComponentClass('NoteListItemShareStatusView')!
+  const TaskProgressView = components.getComponentClass('TaskProgressView')!
+  const TagList = components.getComponentClass('TagList')!
+  const NoteListItemNotebookLabel = components.getComponentClass('NoteListItemNotebookLabel')
 
   const {
     listSortKey,
@@ -69,12 +69,14 @@ export default function SimpleNoteListItemView(props: SimpleNoteListItemViewProp
     _conflicts
   } = note
   const isTemplate = bookId === TEMPLATE_BOOK_ID
+  const unread = useNoteUnread(note._id)
 
   const classes = classNames({
     'simple-note-list-item-view': true,
     'note-list-item-view': true,
     active,
     focused,
+    unread,
     'is-template': isTemplate,
     'is-official-template': isTemplate && !_rev,
     task: status !== 'none'
@@ -131,6 +133,7 @@ export default function SimpleNoteListItemView(props: SimpleNoteListItemViewProp
       onDoubleClick={handleDblClick}
       onMouseDown={handleMouseDown}
     >
+      {unread && <span className="unread-indicator" role="img" aria-label="Unread" />}
       <div className="content">
         {NoteListItemNotebookLabel && <NoteListItemNotebookLabel note={note} />}
         <div className="header">
@@ -170,15 +173,15 @@ export default function SimpleNoteListItemView(props: SimpleNoteListItemViewProp
   )
 }
 
-export function registerAsNoteListItemView() {
-  inkdrop.components.registerClass(
+export function registerAsNoteListItemView(env: Environment) {
+  env.components.registerClass(
     SimpleNoteListItemView as React.ComponentType,
     'CustomNoteListItemView'
   )
 }
 
-export function unregisterAsNoteListItemView() {
-  inkdrop.components.deleteClass(
+export function unregisterAsNoteListItemView(env: Environment) {
+  env.components.deleteClass(
     SimpleNoteListItemView as React.ComponentType,
     'CustomNoteListItemView'
   )
