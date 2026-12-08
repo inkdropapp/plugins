@@ -1,19 +1,16 @@
 import { IPM } from '@inkdropapp/ipm'
 
-import { getAccessToken } from './auth.js'
+import type { AccessKey } from './auth.js'
 import { INKDROP_VERSIOON } from './consts.js'
 
 /**
  * Get the IPM instance with authentication
+ * @param accessKey The access key to sign requests with
  */
-export function getIPM(): IPM {
-  const accessKey = getAccessToken()
-
-  const ipm = new IPM({
-    appVersion: process.env.INKDROP_VERSION || INKDROP_VERSIOON, // You may want to make this configurable
-    accessKeyId: accessKey?.accessKeyId,
-    secretAccessKey: accessKey?.secretAccessKey
+export function getIPM(accessKey: AccessKey): IPM {
+  return new IPM({
+    appVersion: process.env.INKDROP_VERSION || INKDROP_VERSIOON,
+    accessKeyId: accessKey.accessKeyId,
+    secretAccessKey: accessKey.secretAccessKey
   })
-
-  return ipm
 }

@@ -5,8 +5,15 @@ import { fileURLToPath } from 'node:url'
 import chalk from 'chalk'
 import { Command } from 'commander'
 
-import { getAccessToken, openAccessKeyPage, saveAccessToken } from './auth.js'
-import { INKDROP_ACCESS_KEY_URI } from './consts.js'
+import {
+  getAccessToken,
+  getEnvAccessKey,
+  getStoredAccessToken,
+  openAccessKeyPage,
+  saveAccessToken
+} from './auth.js'
+import type { AccessKey } from './auth.js'
+import { ACCESS_KEY_ID_ENV, INKDROP_ACCESS_KEY_URI, SECRET_ACCESS_KEY_ENV } from './consts.js'
 import { formatError } from './errors.js'
 import { initCommand } from './init.js'
 import { prompt } from './input.js'
@@ -24,9 +31,19 @@ const pkg = JSON.parse(readFileSync(resolve(__dirname, '..', 'package.json'), 'u
 async function configure() {
   console.log(chalk.bold('Configuring Inkdrop CLI...\n'))
 
-  // Check if already authenticated
-  const existingToken = getAccessToken()
-  if (existingToken) {
+  try {
+    if (getEnvAccessKey()) {
+      console.log(
+        chalk.yellow(
+          `${ACCESS_KEY_ID_ENV} and ${SECRET_ACCESS_KEY_ENV} take priority over the access token saved here.`
+        )
+      )
+    }
+  } catch (error) {
+    console.log(chalk.yellow(formatError(error)))
+  }
+
+  if (readStoredAccessTokenOrWarn()) {
     console.log(chalk.green('✓ You are already authenticated.'))
     const answer = await prompt('Do you want to reconfigure with a new access token? (y/N): ')
     if (answer.toLowerCase() !== 'y' && answer.toLowerCase() !== 'yes') {
@@ -63,15 +80,70 @@ async function configure() {
 }
 
 /**
- * Check if the user is authenticated and prompt to configure if not
+ * Read the access token saved in the keyring, warning when the keyring cannot be read
  */
-export async function ensureAuthenticated() {
-  const token = getAccessToken()
-  if (!token) {
-    console.log(chalk.yellow('You are not authenticated yet.'))
-    await configure()
+function readStoredAccessTokenOrWarn(): AccessKey | null {
+  try {
+    return getStoredAccessToken()
+  } catch (error) {
+    console.log(chalk.yellow(formatError(error)))
+    return null
   }
-  return getAccessToken()
+}
+
+/**
+ * Run the configuration, exiting when it cannot be completed
+ */
+async function configureOrExit(): Promise<void> {
+  try {
+    await configure()
+  } catch (error) {
+    console.error(chalk.red('Error:'), formatError(error))
+    process.exit(1)
+  }
+}
+
+/**
+ * Read the access token, exiting when the environment variables are incomplete
+ * or the keyring cannot be read
+ */
+function readAccessTokenOrExit(): AccessKey | null {
+  try {
+    return getAccessToken()
+  } catch (error) {
+    console.error(chalk.red('Error:'), formatError(error))
+    process.exit(1)
+  }
+}
+
+/**
+ * Check if the user is authenticated and prompt to configure if not. Without a
+ * terminal on stdin there is nobody to answer the prompt, so it exits instead.
+ * @returns The access token
+ */
+export async function ensureAuthenticated(): Promise<AccessKey> {
+  const token = readAccessTokenOrExit()
+  if (token) {
+    return token
+  }
+
+  if (!process.stdin.isTTY) {
+    console.error(
+      chalk.red('Error: You are not authenticated.'),
+      `Set ${ACCESS_KEY_ID_ENV} and ${SECRET_ACCESS_KEY_ENV}, or run "ipm configure" in a terminal.`
+    )
+    process.exit(1)
+  }
+
+  console.log(chalk.yellow('You are not authenticated yet.'))
+  await configureOrExit()
+
+  const savedToken = readAccessTokenOrExit()
+  if (!savedToken) {
+    console.error(chalk.red('Error: The saved access token could not be read from the keyring.'))
+    process.exit(1)
+  }
+  return savedToken
 }
 
 export async function main() {
@@ -86,7 +158,7 @@ export async function main() {
     .command('configure')
     .description('Configure the CLI by setting up authentication')
     .action(async () => {
-      await configure()
+      await configureOrExit()
     })
 
   program
@@ -104,8 +176,7 @@ export async function main() {
     .alias('ls')
     .description('List installed packages')
     .action(async () => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         console.log(chalk.cyan('Fetching installed packages...'))
@@ -132,8 +203,7 @@ export async function main() {
     .command('outdated')
     .description('List outdated packages')
     .action(async () => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         console.log(chalk.cyan('Checking for outdated packages...'))
@@ -162,8 +232,7 @@ export async function main() {
     .description('Install a package')
     .option('-v, --version <version>', 'Specific version to install')
     .action(async (packageName: string, options: { version?: string }) => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         // Parse package@version format
@@ -191,8 +260,7 @@ export async function main() {
     .description('Update a package')
     .option('-v, --version <version>', 'Specific version to update to')
     .action(async (packageName: string, options: { version?: string }) => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         // Parse package@version format
@@ -220,8 +288,7 @@ export async function main() {
     .alias('remove')
     .description('Uninstall a package')
     .action(async (packageName: string) => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         console.log(chalk.cyan(`Uninstalling ${packageName}...`))
@@ -244,8 +311,7 @@ export async function main() {
     .option('-d, --dev', 'Link to dev/packages for development')
     .option('-n, --name <name>', 'Override the package name')
     .action(async (packagePath: string | undefined, options: { dev?: boolean; name?: string }) => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         const sourcePath = packagePath || '.'
@@ -265,8 +331,7 @@ export async function main() {
     .command('search <query>')
     .description('Search for packages')
     .action(async (query: string) => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         console.log(chalk.cyan(`Searching for "${query}"...`))
@@ -303,8 +368,7 @@ export async function main() {
     .command('show <package>')
     .description('Show package information')
     .action(async (packageName: string) => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         console.log(chalk.cyan(`Fetching information for ${packageName}...`))
@@ -333,8 +397,7 @@ export async function main() {
     .description('Publish a package to the registry')
     .option('--dry-run', 'Simulate the publish process without actually publishing')
     .action(async (path: string | undefined, options: { dryRun?: boolean }) => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         const pathStr = path ? ` from ${path}` : ''
@@ -365,9 +428,18 @@ export async function main() {
     .command('unpublish <package[@version]>')
     .description('Unpublish a package or specific version from the registry')
     .option('-v, --version <version>', 'Specific version to unpublish')
-    .action(async (packageName: string, options: { version?: string }) => {
-      await ensureAuthenticated()
-      const ipm = getIPM()
+    .option('-y, --yes', 'Skip the confirmation prompt')
+    .action(async (packageName: string, options: { version?: string; yes?: boolean }) => {
+      if (!options.yes && !process.stdin.isTTY) {
+        console.error(
+          chalk.red(
+            'Error: Unpublishing asks for confirmation. Run it in a terminal, or pass --yes to skip the confirmation.'
+          )
+        )
+        process.exit(1)
+      }
+
+      const ipm = getIPM(await ensureAuthenticated())
 
       try {
         // Parse package@version format
@@ -388,11 +460,13 @@ export async function main() {
             `Warning: This will unpublish ${name}${versionStr} (${action}) from the registry.`
           )
         )
-        const confirmation = await prompt('Are you sure you want to continue? (y/N): ')
+        if (!options.yes) {
+          const confirmation = await prompt('Are you sure you want to continue? (y/N): ')
 
-        if (confirmation.toLowerCase() !== 'y' && confirmation.toLowerCase() !== 'yes') {
-          console.log(chalk.yellow('Unpublish cancelled.'))
-          return
+          if (confirmation.toLowerCase() !== 'y' && confirmation.toLowerCase() !== 'yes') {
+            console.log(chalk.yellow('Unpublish cancelled.'))
+            return
+          }
         }
 
         console.log(chalk.cyan(`Unpublishing ${name}${versionStr}...`))

@@ -4,6 +4,7 @@ import { createInterface } from 'node:readline'
  * Prompt the user for input
  * @param question The question to ask
  * @returns The user's input
+ * @throws When stdin ends before an answer is given
  */
 export function prompt(question: string): Promise<string> {
   const rl = createInterface({
@@ -11,8 +12,15 @@ export function prompt(question: string): Promise<string> {
     output: process.stdout
   })
 
-  return new Promise(resolve => {
+  return new Promise((resolve, reject) => {
+    let isAnswered = false
+    rl.once('close', () => {
+      if (!isAnswered) {
+        reject(new Error('No input was given: stdin was closed.'))
+      }
+    })
     rl.question(question, answer => {
+      isAnswered = true
       rl.close()
       resolve(answer.trim())
     })

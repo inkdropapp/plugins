@@ -229,9 +229,12 @@ ipm unpublish <package-name>@1.2.3
 ipm unpublish <package-name> --version 1.2.3
 # or
 ipm unpublish <package-name> -v 1.2.3
+
+# Skip the confirmation prompt, e.g. in a script
+ipm unpublish <package-name>@1.2.3 --yes
 ```
 
-**Warning**: This command will prompt for confirmation before unpublishing. Unpublishing a package or version is a destructive action and cannot be undone.
+**Warning**: This command will prompt for confirmation before unpublishing, unless you pass `--yes`. Unpublishing a package or version is a destructive action and cannot be undone.
 
 ### Configuration
 
@@ -247,8 +250,12 @@ You can customize the behavior of the CLI using the following environment variab
 
 ### Authentication
 
-- `INKDROP_ACCESS_KEY_ID` - Your Inkdrop access key ID (overrides stored credentials)
-- `INKDROP_SECRET_ACCESS_KEY` - Your Inkdrop secret access key (overrides stored credentials)
+- `INKDROP_ACCESS_KEY_ID` - Your Inkdrop access key ID
+- `INKDROP_SECRET_ACCESS_KEY` - Your Inkdrop secret access key
+
+When both are set, the CLI uses them instead of the stored credentials and does not read the keyring, so `ipm configure` is not needed. Setting only one of them is an error.
+
+Without credentials, the CLI asks you to configure it only when it runs in a terminal. Otherwise it exits with an error, so a CI job fails instead of waiting for input. `ipm unpublish` asks for confirmation, so without a terminal it needs `--yes`.
 
 ### Paths
 
@@ -276,6 +283,18 @@ INKDROP_HOME=/custom/path ipm list
 INKDROP_ACCESS_KEY_ID=your-key-id \
 INKDROP_SECRET_ACCESS_KEY=your-secret-key \
 ipm install my-plugin
+```
+
+### Use in CI
+
+Set the two variables from your CI secrets. For example, in GitHub Actions:
+
+```yaml
+- name: Publish
+  run: ipm publish
+  env:
+    INKDROP_ACCESS_KEY_ID: ${{ secrets.INKDROP_ACCESS_KEY_ID }}
+    INKDROP_SECRET_ACCESS_KEY: ${{ secrets.INKDROP_SECRET_ACCESS_KEY }}
 ```
 
 ## Contributing
@@ -345,6 +364,8 @@ Authentication credentials are stored securely in your system's keyring:
 - **macOS**: Keychain
 - **Linux**: libsecret
 - **Windows**: Credential Vault
+
+The keyring is not used when the credentials come from the [environment variables](#authentication).
 
 ## License
 
