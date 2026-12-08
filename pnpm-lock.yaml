@@ -1003,8 +1003,8 @@ importers:
   tools/ipm-cli:
     dependencies:
       '@inkdropapp/ipm':
-        specifier: ^1.1.3
-        version: 1.1.3(debug@4.4.3)
+        specifier: ^1.1.4
+        version: 1.1.4(debug@4.4.3)
       '@inkdropapp/logger':
         specifier: ^4.0.0
         version: 4.0.0
@@ -1111,8 +1111,9 @@ packages:
   '@inkdropapp/css@0.11.1':
     resolution: {integrity: sha512-lgqgtVFVCk56zF2wnwNA7b3nEbvVajp2paZyD8x+7Ge4wJFcs6SQtmglj9lYyLzSnkQvzFO8D7ZKPKVAaktSOQ==}
 
-  '@inkdropapp/ipm@1.1.3':
-    resolution: {integrity: sha512-PwTrWe6izsTALPmlV8ac/ZJ+Mf1EVUw58H/t6pyQeP+SVYNeh1M65+ftlr7y5naskG6cxss37VQbXCo8ubpNcg==}
+  '@inkdropapp/ipm@1.1.4':
+    resolution: {integrity: sha512-PuHCk0wubywJaQfleIDQbNnJcCS5AgnEAouxZhEfXydqKLH5/A8/6181KfKhJDkUCNBgm9dCzirJDbRAhZAKiQ==}
+    engines: {node: '>=22'}
 
   '@inkdropapp/logger@4.0.0':
     resolution: {integrity: sha512-KRp/E70YZVetUw8aN47UYZIkywL5D1UjVSkYJIFSixFdpmrypudkCHucsUO6w/PEUnGSEL12cCVh3GfGNTbU1w==}
@@ -1122,10 +1123,6 @@ packages:
 
   '@inkdropapp/types@0.2.0':
     resolution: {integrity: sha512-lQomhTZErADAe6BnfQS/DuA2gAUmhp37Eqp0Zm/2sGm4VTe8D+mY1a7Y4o1BDSkFB0W19cOAPXdhdyPWI46QGw==}
-
-  '@isaacs/fs-minipass@4.0.1':
-    resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
-    engines: {node: '>=18.0.0'}
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -1924,10 +1921,6 @@ packages:
     resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
     engines: {node: '>=22'}
 
-  chownr@3.0.0:
-    resolution: {integrity: sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==}
-    engines: {node: '>=18'}
-
   chromium-bidi@157.0.8090-0:
     resolution: {integrity: sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0'}
@@ -2190,8 +2183,8 @@ packages:
     resolution: {integrity: sha512-vXoV9PjKHEednCUu01e98TkImxy67e3BJXbTIOmIq4Hyzw3IAwYRcuPkfeTzJzwyyts4kjuA73x+pWJLc4f86A==}
     engines: {node: ^22.18.0 || >=24.0.0}
 
-  inkdrop-consts@3.2.3:
-    resolution: {integrity: sha512-U4nsS3O/ahZubgXmPOuFoDp62lI1D/riJq+Eu3gPkCRjRPVBMevGRX4lH1n9kp+s1hQmij48NaQgVFpQBDzD+A==}
+  inkdrop-consts@3.3.0:
+    resolution: {integrity: sha512-M/TQ+izuMjkdXOHyJlTIbs7kXyZARE7KilXsLwG7KpcN6zpsFcpQXFpGCJfcHW/ouUi+ckLJQAPVu50xi8r2Yg==}
 
   inkdrop-model@2.14.1:
     resolution: {integrity: sha512-c4tkQmaSQDcQzBGQaMgEtkbxUTOyUC6xMEx8N3UUB8o+usaYZpBVp2ma8BunBGhG2kEMy1t0qxWcC0emXo5vfw==}
@@ -2387,10 +2380,6 @@ packages:
   minipass@7.1.3:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
-
-  minizlib@3.1.0:
-    resolution: {integrity: sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==}
-    engines: {node: '>= 18'}
 
   mitt@3.0.1:
     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
@@ -2632,9 +2621,9 @@ packages:
   style-mod@4.1.5:
     resolution: {integrity: sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg==}
 
-  tar@7.5.24:
-    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
-    engines: {node: '>=18'}
+  tar@8.1.3:
+    resolution: {integrity: sha512-fHIMw03Uyq1N9ZKZhNjz3lEgr/vvZ8FtkVMxkXVSNFnNGZiSeEelLsP3RkVEq8kZbyT7u8schJSKAuMZpyOIEg==}
+    engines: {node: '>=22'}
 
   tinybench@6.2.5:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
@@ -2868,10 +2857,6 @@ packages:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
     engines: {node: '>=10'}
 
-  yallist@5.0.0:
-    resolution: {integrity: sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==}
-    engines: {node: '>=18'}
-
   yargs-parser@22.0.0:
     resolution: {integrity: sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
@@ -2973,14 +2958,14 @@ snapshots:
     transitivePeerDependencies:
       - ajv
 
-  '@inkdropapp/ipm@1.1.3(debug@4.4.3)':
+  '@inkdropapp/ipm@1.1.4(debug@4.4.3)':
     dependencies:
       '@inkdropapp/logger': 4.0.0
       axios: 1.22.0(debug@4.4.3)
       form-data: 4.0.6
-      inkdrop-consts: 3.2.3
+      inkdrop-consts: 3.3.0
       semver: 7.8.6
-      tar: 7.5.24
+      tar: 8.1.3
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -3009,10 +2994,6 @@ snapshots:
       redux: 5.0.1
     transitivePeerDependencies:
       - ajv
-
-  '@isaacs/fs-minipass@4.0.1':
-    dependencies:
-      minipass: 7.1.3
 
   '@jridgewell/resolve-uri@3.1.3': {}
 
@@ -3502,8 +3483,6 @@ snapshots:
 
   chalk@6.0.1: {}
 
-  chownr@3.0.0: {}
-
   chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1724436):
     dependencies:
       devtools-protocol: 0.0.1724436
@@ -3702,7 +3681,7 @@ snapshots:
 
   import-without-cache@0.4.1: {}
 
-  inkdrop-consts@3.2.3: {}
+  inkdrop-consts@3.3.0: {}
 
   inkdrop-model@2.14.1: {}
 
@@ -3870,10 +3849,6 @@ snapshots:
       brace-expansion: 5.1.2
 
   minipass@7.1.3: {}
-
-  minizlib@3.1.0:
-    dependencies:
-      minipass: 7.1.3
 
   mitt@3.0.1: {}
 
@@ -4136,13 +4111,7 @@ snapshots:
 
   style-mod@4.1.5: {}
 
-  tar@7.5.24:
-    dependencies:
-      '@isaacs/fs-minipass': 4.0.1
-      chownr: 3.0.0
-      minipass: 7.1.3
-      minizlib: 3.1.0
-      yallist: 5.0.0
+  tar@8.1.3: {}
 
   tinybench@6.2.5: {}
 
@@ -4325,8 +4294,6 @@ snapshots:
       cssfilter: 0.0.10
 
   y18n@5.0.8: {}
-
-  yallist@5.0.0: {}
 
   yargs-parser@22.0.0: {}
 

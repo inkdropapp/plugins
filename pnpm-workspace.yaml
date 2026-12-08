@@ -9,6 +9,7 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@inkdropapp/*'
+  - inkdrop-consts
   - inkdrop-model
   - oxlint
   - '@oxlint/*'
