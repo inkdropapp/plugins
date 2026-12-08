@@ -1,4 +1,5 @@
 import type { Extension } from '@codemirror/state'
+import type { Environment } from '@inkdropapp/types'
 import { markdownRenderer } from 'inkdrop'
 
 import { vimeoLinkFormatExtension } from './link-format.js'
@@ -7,22 +8,22 @@ import { vimeoProvider, PROVIDER_ID } from './vimeo.js'
 class InkdropPlugin {
   private extension: Extension | null = null
 
-  activate() {
+  activate(app: Environment) {
     markdownRenderer.embeddings.register(vimeoProvider)
 
     this.extension = vimeoLinkFormatExtension()
-    inkdrop.onEditorLoad(() => {
-      inkdrop.commands.dispatch(document.body, 'editor:add-extension', {
+    app.onEditorLoad(() => {
+      app.commands.dispatch(document.body, 'editor:add-extension', {
         extension: this.extension
       })
     })
   }
 
-  deactivate() {
+  deactivate(app: Environment) {
     markdownRenderer.embeddings.unregister(PROVIDER_ID)
 
     if (this.extension) {
-      inkdrop.commands.dispatch(document.body, 'editor:remove-extension', {
+      app.commands.dispatch(document.body, 'editor:remove-extension', {
         extension: this.extension
       })
       this.extension = null

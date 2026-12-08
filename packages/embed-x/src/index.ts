@@ -23,20 +23,20 @@ class InkdropPlugin {
     markdownRenderer.embeddings.register(createXProvider(app))
     window.addEventListener('message', this.handleMessageFromFrame, false)
 
-    this.extension = xLinkFormatExtension()
-    inkdrop.onEditorLoad(() => {
-      inkdrop.commands.dispatch(document.body, 'editor:add-extension', {
+    this.extension = xLinkFormatExtension(app)
+    app.onEditorLoad(() => {
+      app.commands.dispatch(document.body, 'editor:add-extension', {
         extension: this.extension
       })
     })
   }
 
-  deactivate() {
+  deactivate(app: Environment) {
     markdownRenderer.embeddings.unregister(PROVIDER_ID)
     window.removeEventListener('message', this.handleMessageFromFrame, false)
 
     if (this.extension) {
-      inkdrop.commands.dispatch(document.body, 'editor:remove-extension', {
+      app.commands.dispatch(document.body, 'editor:remove-extension', {
         extension: this.extension
       })
       this.extension = null
