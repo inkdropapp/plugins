@@ -1003,8 +1003,8 @@ importers:
   tools/ipm-cli:
     dependencies:
       '@inkdropapp/ipm':
-        specifier: ^1.1.4
-        version: 1.1.4(debug@4.4.3)
+        specifier: ^1.1.5
+        version: 1.1.5(debug@4.4.3)
       '@inkdropapp/logger':
         specifier: ^4.0.0
         version: 4.0.0
@@ -1108,8 +1108,8 @@ packages:
   '@inkdropapp/css@0.12.0':
     resolution: {integrity: sha512-LjeMoodcZi6DcauYihgxZHItrnC+tTorwAY9llSRerViG5wsT+GJ/Fw0OmUSGfn74db1hcFgZ5bpDlBwkBEkHw==}
 
-  '@inkdropapp/ipm@1.1.4':
-    resolution: {integrity: sha512-PuHCk0wubywJaQfleIDQbNnJcCS5AgnEAouxZhEfXydqKLH5/A8/6181KfKhJDkUCNBgm9dCzirJDbRAhZAKiQ==}
+  '@inkdropapp/ipm@1.1.5':
+    resolution: {integrity: sha512-APowKat01KWjd1Q8YFwCOTHErdKZzadbYypkm7YEsMjl79gqd21MaWU7ZpI8GMQac7IcPmWE0TEn1qTbej9iEg==}
     engines: {node: '>=22'}
 
   '@inkdropapp/logger@4.0.0':
@@ -2949,7 +2949,7 @@ snapshots:
     transitivePeerDependencies:
       - ajv
 
-  '@inkdropapp/ipm@1.1.4(debug@4.4.3)':
+  '@inkdropapp/ipm@1.1.5(debug@4.4.3)':
     dependencies:
       '@inkdropapp/logger': 4.0.0
       axios: 1.22.0(debug@4.4.3)
