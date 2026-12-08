@@ -1,0 +1,71 @@
+name: Publish plugins and themes
+
+# Publishes a plugin or theme in packages/ to the Inkdrop registry when its tag
+# (e.g. vim@3.2.4) is pushed. The npm packages in libs/ and tools/ are published
+# by publish.yml; their tags contain a slash, which `*` does not match.
+on:
+  push:
+    tags: ['*@*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-plugins-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Resolve the package from the tag
+        id: package
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="${TAG%@*}"
+          version="${TAG##*@}"
+          dir="packages/$name"
+          if [ ! -f "$dir/package.json" ]; then
+            echo "::error::Tag $TAG names $name, which is not a plugin or theme in packages/"
+            exit 1
+          fi
+          actual_name="$(jq -r .name "$dir/package.json")"
+          if [ "$actual_name" != "$name" ]; then
+            echo "::error::$dir/package.json is named $actual_name, not $name"
+            exit 1
+          fi
+          actual_version="$(jq -r .version "$dir/package.json")"
+          if [ "$actual_version" != "$version" ]; then
+            echo "::error::Tag $TAG does not match the version of $name in package.json ($actual_version)"
+            exit 1
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        # Also builds libs/* (root prepare), which the plugins and themes use to build.
+        run: pnpm install --frozen-lockfile
+
+      - name: Build ipm
+        run: pnpm --filter @inkdropapp/ipm-cli run build
+
+      - name: Publish
+        # Runs the package's prepublishOnly first.
+        env:
+          PACKAGE_DIR: ${{ steps.package.outputs.dir }}
+          INKDROP_ACCESS_KEY_ID: ${{ secrets.INKDROP_ACCESS_KEY_ID }}
+          INKDROP_SECRET_ACCESS_KEY: ${{ secrets.INKDROP_SECRET_ACCESS_KEY }}
+        run: node tools/ipm-cli/bin/cli.js publish "$PACKAGE_DIR"

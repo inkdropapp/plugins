@@ -9,7 +9,8 @@ One public pnpm workspace holding the official Inkdrop plugins and themes.
   `@inkdropapp/theme-dev-helpers`). The folder is the npm name without `@inkdropapp/`.
 - `tools/<name>`: developer tools published to npm (`@inkdropapp/ipm-cli`, the `ipm` command). Same
   naming and publishing as `libs/`, but nothing in the workspace imports them.
-- `.github/workflows/`: CI and the npm publish workflow for `libs/` and `tools/`.
+- `.github/workflows/`: CI, the npm publish workflow for `libs/` and `tools/`, and the registry
+  publish workflow for `packages/`.
 
 The desktop app (`inkdropapp/inkdrop`, private) bundles seven of these plugins through a git
 submodule at `apps/desktop/plugins`. `lib/` is never committed, so desktop has to build the five
@@ -49,9 +50,11 @@ Not every project has every script. Themes have only `prepublishOnly`, which gen
 
 Never bump a `version` unless asked.
 
-- **Plugins and themes** go to the Inkdrop registry by hand, from the repo root:
-  `ipm publish packages/<name>` (it runs the plugin's `prepublishOnly` first), then tag the
-  commit `<name>@<version>` and push the tag.
+- **Plugins and themes** are published to the Inkdrop registry by
+  `.github/workflows/publish-plugins.yml` when a tag `<name>@<version>` is pushed. It checks the
+  tag against `packages/<name>/package.json`, builds `tools/ipm-cli` from this repo and runs
+  `ipm publish packages/<name>` (which runs the plugin's `prepublishOnly` first) with the
+  `INKDROP_ACCESS_KEY_ID` and `INKDROP_SECRET_ACCESS_KEY` repository secrets.
 - **Libraries and tools** (`libs/`, `tools/`) are published by `.github/workflows/publish.yml` when a tag
   `@inkdropapp/<name>@<version>` is pushed. It checks the tag against `package.json`, runs
   `prepublishOnly`, packs with pnpm and publishes through npm trusted publishing. Never run
