@@ -6,5 +6,8 @@
     "react": {
       "version": "19.2.7"
     }
+  },
+  "rules": {
+    "no-restricted-imports": "off"
   }
 }
