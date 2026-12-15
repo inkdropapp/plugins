@@ -11,6 +11,6 @@ export default defineConfig({
   treeshake: true,
   deps: {
     neverBundle: ['react', 'react/jsx-runtime', 'inkdrop'],
-    alwaysBundle: ['classnames', 'dayjs']
+    alwaysBundle: ['classnames']
   }
 })

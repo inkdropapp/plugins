@@ -1,17 +1,18 @@
 import type { Environment, NoteSearchHighlights } from '@inkdropapp/types'
 import classNames from 'classnames'
-import dayjs from 'dayjs'
-import relativeTime from 'dayjs/plugin/relativeTime'
 import type { Note, TemplateBookId } from 'inkdrop-model'
 import type React from 'react'
 import { useCallback, useState } from 'react'
 
 import { getEnv } from './env'
+import { formatElapsedTime, formatLocalDate } from './format-date'
 import { useNoteUnread } from './use-note-unread'
 
-dayjs.extend(relativeTime)
-
 const TEMPLATE_BOOK_ID: TemplateBookId = 'template'
+
+const DATE_LOCALE = 'en'
+
+const RELATIVE_DATE_PERIOD_MS = 1000 * 60 * 60 * 24 * 37
 
 interface SimpleNoteListItemViewProps {
   listSortKey: string
@@ -82,12 +83,11 @@ export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
     task: status !== 'none'
   })
   const timestamp = listSortKey === 'createdAt' ? createdAt : updatedAt
-  const fmt = dayjs(timestamp)
-  // Read the clock once per mount: render must stay pure, and the 37-day cutoff
-  // doesn't need to move while the item stays on screen.
   const [mountedAt] = useState(() => Date.now())
   const date =
-    updatedAt >= mountedAt - 1000 * 60 * 60 * 24 * 37 ? fmt.fromNow(true) : fmt.format('YYYY-MM-DD')
+    updatedAt >= mountedAt - RELATIVE_DATE_PERIOD_MS
+      ? formatElapsedTime(timestamp, mountedAt, DATE_LOCALE)
+      : formatLocalDate(timestamp)
   const taskState = status ? `task-${status}` : ''
   const isTask = typeof numOfTasks === 'number' && numOfTasks > 0
 

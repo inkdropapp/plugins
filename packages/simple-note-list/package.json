@@ -26,7 +26,6 @@
     "@inkdropapp/types": "catalog:",
     "@types/react": "catalog:",
     "classnames": "^2.5.1",
-    "dayjs": "^1.11.23",
     "inkdrop-model": "^3.0.1",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
