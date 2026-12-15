@@ -21,7 +21,8 @@ const cssTextPlugin = {
 export default defineConfig({
   entry: ['src/index.ts'],
   outDir: 'lib',
-  format: ['cjs'],
+  format: ['esm'],
+  platform: 'browser',
   minify: true,
   sourcemap: true,
   clean: true,
