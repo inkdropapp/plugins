@@ -14,7 +14,8 @@
     "styles",
     "README-mobile.md"
   ],
-  "main": "./lib/index",
+  "type": "module",
+  "main": "./lib/index.js",
   "scripts": {
     "dev": "pnpm generate-css && tsdown --watch",
     "build": "pnpm generate-css && tsdown",
