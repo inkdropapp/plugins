@@ -2,17 +2,21 @@ import type { Environment, NoteSearchHighlights } from '@inkdropapp/types'
 import classNames from 'classnames'
 import type { Note, TemplateBookId } from 'inkdrop-model'
 import type React from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 
 import { getEnv } from './env'
-import { formatElapsedTime, formatLocalDate } from './format-date'
 import { useNoteUnread } from './use-note-unread'
+
+type NoteListItemLayoutPart = React.ComponentType<{ children?: React.ReactNode }>
+
+type NoteListItemLayout = React.ComponentType<
+  React.ComponentPropsWithoutRef<'div'> & { active?: boolean; focused?: boolean; unread?: boolean }
+> &
+  Record<'Header' | 'Description' | 'Meta' | 'Date', NoteListItemLayoutPart>
 
 const TEMPLATE_BOOK_ID: TemplateBookId = 'template'
 
-const DATE_LOCALE = 'en'
-
-const RELATIVE_DATE_PERIOD_MS = 1000 * 60 * 60 * 24 * 37
+const ABSOLUTE_DATE_AFTER_MS = 37 * 24 * 60 * 60 * 1000
 
 interface SimpleNoteListItemViewProps {
   listSortKey: string
@@ -32,7 +36,7 @@ interface SimpleNoteListItemViewProps {
 // other plugins can replace them; they are not created in render.
 /* oxlint-disable react/static-components */
 export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
-  const { components } = getEnv()
+  const { components, language } = getEnv()
   const StreamlineIcon = components.getComponentClass('StreamlineIcon')!
   const NoteStatusIcon = components.getComponentClass('NoteStatusIcon')!
   const HighlightedText = components.getComponentClass('HighlightedText')!
@@ -41,6 +45,10 @@ export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
   const TaskProgressView = components.getComponentClass('TaskProgressView')!
   const TagList = components.getComponentClass('TagList')!
   const NoteListItemNotebookLabel = components.getComponentClass('NoteListItemNotebookLabel')
+  const RelativeDateTime = components.getComponentClass('RelativeDateTime')!
+  const NoteListItemLayout = components.getComponentClass(
+    'NoteListItemLayout'
+  ) as NoteListItemLayout
 
   const {
     listSortKey,
@@ -72,23 +80,12 @@ export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
   const isTemplate = bookId === TEMPLATE_BOOK_ID
   const unread = useNoteUnread(note._id)
 
-  const classes = classNames({
-    'simple-note-list-item-view': true,
-    'note-list-item-view': true,
-    active,
-    focused,
-    unread,
+  const classes = classNames('simple-note-list-item-view', status ? `task-${status}` : '', {
     'is-template': isTemplate,
     'is-official-template': isTemplate && !_rev,
     task: status !== 'none'
   })
   const timestamp = listSortKey === 'createdAt' ? createdAt : updatedAt
-  const [mountedAt] = useState(() => Date.now())
-  const date =
-    updatedAt >= mountedAt - RELATIVE_DATE_PERIOD_MS
-      ? formatElapsedTime(timestamp, mountedAt, DATE_LOCALE)
-      : formatLocalDate(timestamp)
-  const taskState = status ? `task-${status}` : ''
   const isTask = typeof numOfTasks === 'number' && numOfTasks > 0
 
   const handleClick = useCallback(
@@ -126,50 +123,59 @@ export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
   )
 
   return (
-    <div
-      className={`${classes} ${taskState}`}
+    <NoteListItemLayout
+      className={classes}
+      active={active}
+      focused={focused}
+      unread={unread}
       onClick={handleClick}
       onContextMenu={handleContextMenu}
       onDoubleClick={handleDblClick}
       onMouseDown={handleMouseDown}
     >
-      {unread && <span className="unread-indicator" role="img" aria-label="Unread" />}
-      <div className="content">
-        {NoteListItemNotebookLabel && <NoteListItemNotebookLabel note={note} />}
-        <div className="header">
-          {_conflicts && (
-            <StreamlineIcon name="warning-bold" className="note-conflicted-icon inline" />
-          )}
-          {pinned && <StreamlineIcon name="pin-bold" className="note-pin-icon inline" />}
-          <NoteStatusIcon status={status} />
-          <NoteListItemShareStatusView visibility={share} />
-          {highlights ? (
-            <HighlightedText highlights={highlights.titleHighlights}>{title}</HighlightedText>
-          ) : (
-            title
-          )}
-        </div>
-        <div className="description">
-          <div className="meta">
-            {!isTemplate && <span className="date">{date}</span>}
-            {isTask && (
-              <TaskProgressView
-                numOfTasks={numOfTasks || 0}
-                numOfCheckedTasks={numOfCheckedTasks || 0}
+      {NoteListItemNotebookLabel && <NoteListItemNotebookLabel note={note} />}
+      <NoteListItemLayout.Header>
+        {_conflicts && (
+          <StreamlineIcon name="warning-bold" className="note-conflicted-icon inline" />
+        )}
+        {pinned && <StreamlineIcon name="pin-bold" className="note-pin-icon inline" />}
+        <NoteStatusIcon status={status} />
+        <NoteListItemShareStatusView visibility={share} />
+        {highlights ? (
+          <HighlightedText highlights={highlights.titleHighlights}>{title}</HighlightedText>
+        ) : (
+          title
+        )}
+      </NoteListItemLayout.Header>
+      <NoteListItemLayout.Description>
+        <NoteListItemLayout.Meta>
+          {!isTemplate && (
+            <NoteListItemLayout.Date>
+              <RelativeDateTime
+                value={timestamp}
+                format="words"
+                absoluteAfterMs={ABSOLUTE_DATE_AFTER_MS}
+                locale={language}
               />
-            )}
-            <TagList tagIds={tags} onClickItem={onTagListItemClick} />
-          </div>
-          {highlights && (
-            <NoteListItemSummaryView
-              revId={_rev || ''}
-              body={body}
-              highlights={highlights.bodyHighlights}
+            </NoteListItemLayout.Date>
+          )}
+          {isTask && (
+            <TaskProgressView
+              numOfTasks={numOfTasks || 0}
+              numOfCheckedTasks={numOfCheckedTasks || 0}
             />
           )}
-        </div>
-      </div>
-    </div>
+          <TagList tagIds={tags} onClickItem={onTagListItemClick} />
+        </NoteListItemLayout.Meta>
+        {highlights && (
+          <NoteListItemSummaryView
+            revId={_rev || ''}
+            body={body}
+            highlights={highlights.bodyHighlights}
+          />
+        )}
+      </NoteListItemLayout.Description>
+    </NoteListItemLayout>
   )
 }
 
