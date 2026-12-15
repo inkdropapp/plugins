@@ -1,4 +1,9 @@
-import type { Environment, NoteSearchHighlights } from '@inkdropapp/types'
+import type {
+  Environment,
+  NoteListItemLayout,
+  NoteSearchHighlights,
+  RelativeDateTimeProps
+} from '@inkdropapp/types'
 import classNames from 'classnames'
 import type { Note, TemplateBookId } from 'inkdrop-model'
 import type React from 'react'
@@ -6,13 +11,6 @@ import { useCallback } from 'react'
 
 import { getEnv } from './env'
 import { useNoteUnread } from './use-note-unread'
-
-type NoteListItemLayoutPart = React.ComponentType<{ children?: React.ReactNode }>
-
-type NoteListItemLayout = React.ComponentType<
-  React.ComponentPropsWithoutRef<'div'> & { active?: boolean; focused?: boolean; unread?: boolean }
-> &
-  Record<'Header' | 'Description' | 'Meta' | 'Date', NoteListItemLayoutPart>
 
 const TEMPLATE_BOOK_ID: TemplateBookId = 'template'
 
@@ -45,7 +43,7 @@ export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
   const TaskProgressView = components.getComponentClass('TaskProgressView')!
   const TagList = components.getComponentClass('TagList')!
   const NoteListItemNotebookLabel = components.getComponentClass('NoteListItemNotebookLabel')
-  const RelativeDateTime = components.getComponentClass('RelativeDateTime')!
+  const RelativeDateTime = components.getComponentClass<RelativeDateTimeProps>('RelativeDateTime')!
   const NoteListItemLayout = components.getComponentClass(
     'NoteListItemLayout'
   ) as NoteListItemLayout
