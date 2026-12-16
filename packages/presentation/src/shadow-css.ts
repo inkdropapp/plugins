@@ -1,4 +1,4 @@
-import type { StyleElement } from '@inkdropapp/types'
+import type { Environment, StyleElement } from '@inkdropapp/types'
 import { logger } from 'inkdrop'
 import { useEffect, useState } from 'react'
 
@@ -19,9 +19,9 @@ const isSyntaxStyleElement = (el: StyleElement): boolean =>
  * Root directories of the active plugins other than this one. Themes are left
  * out: they only define variables, which already inherit into the shadow root.
  */
-function pluginDirs(): string[] {
-  return getEnv()
-    .packages.getActivePackages()
+function pluginDirs(env: Environment): string[] {
+  return env.packages
+    .getActivePackages()
     .filter(pkg => !pkg.isTheme() && pkg.name !== 'presentation')
     .map(pkg => normalizePath(pkg.path).replace(/\/?$/, '/'))
 }
@@ -32,9 +32,9 @@ function pluginDirs(): string[] {
  * stylesheets, so code-block components that plugins register (e.g. mermaid,
  * math) render as they do in the preview.
  */
-function readShadowCss(): { css: string; hasSyntaxCss: boolean } {
-  const elements = getEnv().styles.getStyleElements()
-  const dirs = pluginDirs()
+function readShadowCss(env: Environment): { css: string; hasSyntaxCss: boolean } {
+  const elements = env.styles.getStyleElements()
+  const dirs = pluginDirs(env)
   const syntax = elements.find(isSyntaxStyleElement)
   const plugins = elements.filter(el => {
     const path = el.sourcePath && normalizePath(el.sourcePath)
@@ -49,8 +49,9 @@ function readShadowCss(): { css: string; hasSyntaxCss: boolean } {
  * the app adds, updates or removes stylesheets (e.g. a plugin is activated).
  */
 export function useShadowCss(): string {
+  const [env] = useState(getEnv)
   const [css, setCss] = useState(() => {
-    const { css, hasSyntaxCss } = readShadowCss()
+    const { css, hasSyntaxCss } = readShadowCss(env)
     if (!hasSyntaxCss) {
       logger.warn('[presentation] syntax.css not found; code blocks render without colors')
     }
@@ -58,15 +59,15 @@ export function useShadowCss(): string {
   })
 
   useEffect(() => {
-    const { styles } = getEnv()
-    const refresh = () => setCss(readShadowCss().css)
+    const { styles } = env
+    const refresh = () => setCss(readShadowCss(env).css)
     const subs = [
       styles.onDidAddStyleElement(refresh),
       styles.onDidUpdateStyleElement(refresh),
       styles.onDidRemoveStyleElement(refresh)
     ]
     return () => subs.forEach(sub => sub.dispose())
-  }, [])
+  }, [env])
 
   return css
 }
