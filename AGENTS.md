@@ -23,7 +23,7 @@ the file extension (`./lib/index.js`), and its `tsdown.config.ts` builds `format
 imports it in its window, where there is no Node.
 
 - **Only these modules come from the app**, so only these go in `deps.neverBundle`: `inkdrop`,
-  `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, `react-redux`, `event-kit`,
+  `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`, `react-dom`, `react-dom/client`, `react-redux`, `event-kit`,
   `inkdrop-model`, `glob` and `@codemirror/{state,view,commands,language,search,autocomplete}`.
   Everything else must be bundled. A package in `dependencies` is external by default, so list it
   in `deps.alwaysBundle` (`math` does this for `katex`, and keeps it in `dependencies` for its fonts).
