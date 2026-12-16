@@ -17,17 +17,16 @@ export class TelescopeSourceThemes extends TelescopeSource {
   description = 'Switch between installed themes'
   defaultAlias = 'h'
 
-  // palette.json is read from disk on every `getThemePalette` call, so
-  // cache per theme name for the lifetime of the source.
-  private paletteCache = new Map<string, Record<string, string> | null>()
-
-  getItems(): TelescopeResult {
+  async getItems(): Promise<TelescopeResult> {
     const { themes } = getEnv()
     const activeName = themes.getEnabledThemeName()
     const loaded = [...themes.getLoadedThemes()].sort((a, b) => a.name.localeCompare(b.name))
+    const palettes = await Promise.all(loaded.map(theme => themes.getThemePalette(theme.name)))
 
     return {
-      options: loaded.map(theme => this.toItem(theme, theme.name === activeName))
+      options: loaded.map((theme, index) =>
+        this.toItem(theme, palettes[index], theme.name === activeName)
+      )
     }
   }
 
@@ -42,9 +41,11 @@ export class TelescopeSourceThemes extends TelescopeSource {
     return <PaletteIcon />
   }
 
-  private toItem(theme: Package, isActive: boolean): TelescopeSourceItem {
-    const palette = this.getPalette(theme.name)
-
+  private toItem(
+    theme: Package,
+    palette: Record<string, string> | null,
+    isActive: boolean
+  ): TelescopeSourceItem {
     return {
       id: `theme:${theme.name}`,
       type: 'Theme',
@@ -63,12 +64,5 @@ export class TelescopeSourceThemes extends TelescopeSource {
         }
       ]
     }
-  }
-
-  private getPalette(name: string): Record<string, string> | null {
-    if (!this.paletteCache.has(name)) {
-      this.paletteCache.set(name, getEnv().themes.getThemePalette(name))
-    }
-    return this.paletteCache.get(name) ?? null
   }
 }
