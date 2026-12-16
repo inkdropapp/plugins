@@ -21,5 +21,5 @@ or available from the **Plugins** menu) to open the demo dialog.
 npm install
 npm run dev     # rebuild on change
 npm run build   # production build into lib/
-ipm link        # symlink into your Inkdrop data dir for local testing
+ipm link --dev  # symlink into Inkdrop's dev packages, loaded when `core.devMode` is on
 ```
