@@ -17,7 +17,55 @@
         "varsIgnorePattern": "^_",
         "caughtErrorsIgnorePattern": "^_"
       }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "fs",
+            "message": "Use the app's file system API: `env.fs` (`inkdrop.fs`)."
+          },
+          {
+            "name": "fs/promises",
+            "message": "Use the app's file system API: `env.fs` (`inkdrop.fs`)."
+          },
+          {
+            "name": "path",
+            "message": "Import `path` from 'inkdrop'."
+          },
+          {
+            "name": "electron",
+            "message": "Use the app delegate (`env.appDelegate`) or an IPC module of the app."
+          },
+          {
+            "name": "chokidar",
+            "message": "Use `env.fs.watch`."
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["node:*"],
+            "message": "Plugins must run without Node. Use the APIs the app provides."
+          }
+        ]
+      }
     ]
   },
+  "overrides": [
+    {
+      "files": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.config.ts",
+        "**/scripts/**",
+        "libs/**",
+        "tools/**"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
   "ignorePatterns": ["**/lib/**", "**/dist/**", "**/node_modules/**"]
 }

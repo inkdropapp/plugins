@@ -17,6 +17,7 @@
     "lib",
     "README-mobile.md"
   ],
+  "type": "module",
   "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",

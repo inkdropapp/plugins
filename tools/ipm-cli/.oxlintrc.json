@@ -3,7 +3,8 @@
   "extends": ["../../.oxlintrc.json"],
   "rules": {
     "typescript/no-empty-object-type": "off",
-    "no-unused-vars": "off"
+    "no-unused-vars": "off",
+    "no-restricted-imports": "off"
   },
   "ignorePatterns": ["lib/**", "tmp/**", "templates/**", "node_modules/**"]
 }

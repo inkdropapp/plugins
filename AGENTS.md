@@ -16,6 +16,27 @@ The desktop app (`inkdropapp/inkdrop`, private) bundles seven of these plugins t
 submodule at `apps/desktop/plugins`. `lib/` is never committed, so desktop has to build the five
 that have a build script (`export-*`, `import-*`) itself.
 
+## Plugin format
+
+A plugin with a `main` is an ES module. Its `package.json` has `"type": "module"` and a `main` with
+the file extension (`./lib/index.js`), and its `tsdown.config.ts` builds `format: ['esm']`. The app
+imports it in its window, where there is no Node.
+
+- **Only these modules come from the app**, so only these go in `deps.neverBundle`: `inkdrop`,
+  `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`, `react-dom`, `react-dom/client`, `react-redux`, `event-kit`,
+  `inkdrop-model`, `glob` and `@codemirror/{state,view,commands,language,search,autocomplete}`.
+  Everything else must be bundled. A package in `dependencies` is external by default, so list it
+  in `deps.alwaysBundle` (`math` does this for `katex`, and keeps it in `dependencies` for its fonts).
+- **No Node.** Plugin source imports no `fs`, `path`, `electron` or `node:*` (a lint rule), and a
+  bundled dependency must not either. Build with `platform: 'browser'` when one has a Node and a
+  browser build (`presentation` does, for Marp).
+- **No built file named after a Windows device.** The app does not serve `aux.js`, `con.js`,
+  `nul.js`, `prn.js`, `com1.js` or `lpt1.js`, on any platform.
+- **Link a plugin with `ipm link --dev`.** The app serves a linked plugin folder only from its dev
+  packages folder, which it loads when `core.devMode` is on.
+- **`engines.inkdrop` must start at the first app version that loads ES-module plugins.** An older
+  app loads the main file with `require` and fails.
+
 ## Commands
 
 Run Node tooling through mise: `mise exec -- pnpm ...`.

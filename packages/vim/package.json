@@ -14,7 +14,8 @@
     "lib",
     "styles"
   ],
-  "main": "./lib/index",
+  "type": "module",
+  "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",
     "build": "tsdown",
