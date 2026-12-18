@@ -1,4 +1,4 @@
-import { getEnv } from './env.js'
+import { getEnv, t } from './env.js'
 
 type Props = {
   status: string
@@ -15,7 +15,7 @@ export const ImportWizardScanningStep = ({ status, onCancel }: Props) => {
       </Dialog.Content>
       <Dialog.Actions className="right aligned">
         <button className="ui button" onClick={onCancel}>
-          Cancel
+          {t('wizard.cancel')}
         </button>
       </Dialog.Actions>
     </>

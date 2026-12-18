@@ -9,6 +9,7 @@
   },
   "files": [
     "lib",
+    "locales",
     "menus"
   ],
   "type": "module",

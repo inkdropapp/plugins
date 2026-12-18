@@ -1,12 +1,12 @@
 import { importUtils } from 'inkdrop'
 
-import { getEnv } from './env.js'
+import { getEnv, t } from './env.js'
 
 export function openImportDialog() {
   return getEnv().dialog.showOpenDialog({
-    title: 'Open HTML file',
+    title: t('dialog.openFiles'),
     properties: ['openFile', 'multiSelections'],
-    filters: [{ name: 'HTML Files', extensions: ['html', 'htm'] }]
+    filters: [{ name: t('dialog.files'), extensions: ['html', 'htm'] }]
   })
 }
 

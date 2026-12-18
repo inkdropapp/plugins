@@ -41,6 +41,7 @@ function createEnv({ pickedDirs = [DEST_DIR] }: { pickedDirs?: string[] } = {}) 
   const addInfo = vi.fn()
   const addError = vi.fn()
   const env = {
+    i18n: { getTranslator: () => (key: string) => key },
     store: { getState: () => ({ books: { tree: BOOK_TREE } }) },
     dialog: { showOpenDialog: async () => ({ filePaths: pickedDirs }) },
     localDB: {
@@ -112,7 +113,7 @@ describe('exportNotesInBook', () => {
     expect(exportedNotes()).toEqual([])
     expect(addInfo).not.toHaveBeenCalled()
     expect(addError).toHaveBeenCalledWith(
-      'Failed to export',
+      'failed.exportNotebook',
       expect.objectContaining({ detail: 'EACCES: permission denied' })
     )
   })

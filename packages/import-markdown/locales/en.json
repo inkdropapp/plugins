@@ -1,0 +1,53 @@
+{
+  "commands": {
+    "importFiles": "Import notes from Markdown files",
+    "importFilesIntoNotebook": "Import notes from Markdown files into the selected notebook",
+    "importFolders": "Import notes from Markdown folders",
+    "importFoldersIntoNotebook": "Import notes from Markdown folders into the selected notebook"
+  },
+  "dialog": {
+    "openFiles": "Open Markdown file",
+    "files": "Markdown Files",
+    "openFolders": "Open Markdown folder",
+    "allFiles": "All Files"
+  },
+  "wizard": {
+    "title": "Import Notes from Markdown",
+    "selectNotebook": "Please select a target notebook",
+    "cancel": "Cancel",
+    "close": "Close",
+    "import": "Import",
+    "back": "Back",
+    "next": "Next"
+  },
+  "progress": {
+    "importing": "Importing files..",
+    "importingFile": "Importing file.. {{file}}",
+    "scanning": "Scanning files.."
+  },
+  "completed": {
+    "title": "Import Markdown files",
+    "detail_one": "Successfully imported {{count}} Markdown file!",
+    "detail_other": "Successfully imported {{count}} Markdown files!"
+  },
+  "failed": {
+    "title": "Failed to import the Markdown file",
+    "detail": "An unexpected error happened while processing \"{{path}}\"."
+  },
+  "preview": {
+    "markdownFiles_one": "{{count}} Markdown file",
+    "markdownFiles_other": "{{count}} Markdown files",
+    "images_one": "{{count}} image",
+    "images_other": "{{count}} images",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files",
+    "summary": "Going to import {{files}} ({{size}} total):",
+    "summaryWithImages": "Going to import {{files}} and {{images}} ({{size}} total):",
+    "directFiles_one": "{{count}} file — no new notebook",
+    "directFiles_other": "{{count}} files — no new notebook"
+  },
+  "oversized": {
+    "title": "The following files are too large:",
+    "detail": "Files larger than {{limit}} MB cannot be imported. Please remove them to proceed."
+  }
+}

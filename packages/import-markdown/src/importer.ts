@@ -2,7 +2,7 @@ import type { IPCDirEntry } from '@inkdropapp/types'
 import { logger, models, importUtils, path } from 'inkdrop'
 import { maxAttachmentFileSize } from 'inkdrop-model'
 
-import { getEnv } from './env.js'
+import { getEnv, t } from './env.js'
 
 const { Book } = models
 
@@ -20,11 +20,11 @@ export function openImportDialog() {
     ? ['openFile', 'openDirectory', 'multiSelections']
     : ['openFile', 'multiSelections']
   return getEnv().dialog.showOpenDialog({
-    title: 'Open Markdown file',
+    title: t('dialog.openFiles'),
     properties,
     filters: [
-      { name: 'Markdown Files', extensions: ['md', 'txt'] },
-      { name: 'All Files', extensions: ['*'] }
+      { name: t('dialog.files'), extensions: ['md', 'txt'] },
+      { name: t('dialog.allFiles'), extensions: ['*'] }
     ]
   })
 }
@@ -38,7 +38,7 @@ export function openImportDialog() {
  */
 export function openImportFolderDialog() {
   return getEnv().dialog.showOpenDialog({
-    title: 'Open Markdown folder',
+    title: t('dialog.openFolders'),
     properties: ['openDirectory', 'multiSelections']
   })
 }

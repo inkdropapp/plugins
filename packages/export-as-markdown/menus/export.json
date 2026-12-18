@@ -5,10 +5,22 @@
       "submenu": [
         {
           "label": "Export",
+          "localizedLabels": {
+            "ja": "エクスポート"
+          },
           "submenu": [
-            { "label": "All Notes..", "command": "export-as-markdown:all" },
+            {
+              "label": "All Notes..",
+              "localizedLabels": {
+                "ja": "全てのノート…"
+              },
+              "command": "export-as-markdown:all"
+            },
             {
               "label": "As Markdown..",
+              "localizedLabels": {
+                "ja": "Markdown形式…"
+              },
               "command": "export-as-markdown:selections"
             }
           ]
@@ -19,16 +31,33 @@
   "context-menu": {
     ".note-list-item-view, .editor-header-more .menu": [
       {
-        "label": "Export As Markdown..",
-        "command": "export-as-markdown:selections"
+        "label": "Export",
+        "localizedLabels": {
+          "ja": "エクスポート"
+        },
+        "submenu": [
+          {
+            "label": "As Markdown..",
+            "localizedLabels": {
+              "ja": "Markdown形式…"
+            },
+            "command": "export-as-markdown:selections"
+          }
+        ]
       }
     ],
     ".sidebar-menu .sidebar-menu-book-list-item, .sidebar-book-filter-menu .sidebar-menu-book-list-item": [
       {
         "label": "Export",
+        "localizedLabels": {
+          "ja": "エクスポート"
+        },
         "submenu": [
           {
             "label": "As Markdown..",
+            "localizedLabels": {
+              "ja": "Markdown形式…"
+            },
             "command": "export-as-markdown:notebook"
           }
         ]

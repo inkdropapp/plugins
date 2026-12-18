@@ -5,13 +5,22 @@
       "submenu": [
         {
           "label": "Import",
+          "localizedLabels": {
+            "ja": "インポート"
+          },
           "submenu": [
             {
               "label": "from Markdown files..",
+              "localizedLabels": {
+                "ja": "Markdownファイルから…"
+              },
               "command": "import-markdown:import-from-file"
             },
             {
               "label": "from Markdown folders..",
+              "localizedLabels": {
+                "ja": "Markdownフォルダから…"
+              },
               "command": "import-markdown:import-from-directory"
             }
           ]
@@ -23,13 +32,22 @@
     ".sidebar-menu .sidebar-menu-book-list-item, .sidebar-workspace-menu .sidebar-menu-book-list-item": [
       {
         "label": "Import",
+        "localizedLabels": {
+          "ja": "インポート"
+        },
         "submenu": [
           {
             "label": "from Markdown files..",
+            "localizedLabels": {
+              "ja": "Markdownファイルから…"
+            },
             "command": "import-markdown:import-from-file-into-notebook"
           },
           {
             "label": "from Markdown folders..",
+            "localizedLabels": {
+              "ja": "Markdownフォルダから…"
+            },
             "command": "import-markdown:import-from-directory-into-notebook"
           }
         ]

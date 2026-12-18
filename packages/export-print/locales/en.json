@@ -1,0 +1,18 @@
+{
+  "noNote": {
+    "title": "No note opened",
+    "exportDetail": "Please open a note to export as PDF",
+    "printDetail": "Please open a note to print"
+  },
+  "completed": "Exporting notes completed",
+  "dialog": {
+    "destination": "Select Destination Directory",
+    "save": "Save PDF file",
+    "pdfFiles": "PDF Files",
+    "allFiles": "All Files"
+  },
+  "failed": {
+    "export": "Failed to export as PDF",
+    "print": "Failed to print"
+  }
+}

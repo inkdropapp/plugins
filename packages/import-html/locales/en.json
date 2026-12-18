@@ -1,0 +1,30 @@
+{
+  "commands": {
+    "importFiles": "Import notes from HTML files",
+    "importFilesIntoNotebook": "Import notes from HTML files into the selected notebook"
+  },
+  "dialog": {
+    "openFiles": "Open HTML file",
+    "files": "HTML Files"
+  },
+  "wizard": {
+    "title": "Import Notes from HTML",
+    "selectNotebook": "Please select a target notebook",
+    "cancel": "Cancel",
+    "close": "Close",
+    "import": "Import"
+  },
+  "progress": {
+    "importing": "Importing files..",
+    "importingFile": "Importing file.. {{file}}"
+  },
+  "completed": {
+    "title": "Import HTML files",
+    "detail_one": "Successfully imported {{count}} HTML file!",
+    "detail_other": "Successfully imported {{count}} HTML files!"
+  },
+  "failed": {
+    "title": "Failed to import the HTML file",
+    "detail": "An unexpected error happened while processing \"{{path}}\"."
+  }
+}

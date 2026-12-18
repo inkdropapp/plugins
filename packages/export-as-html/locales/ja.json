@@ -1,0 +1,33 @@
+{
+  "noNote": {
+    "title": "ノートが開かれていません",
+    "detail": "HTML形式でエクスポートするノートを開いてください"
+  },
+  "noNotebook": {
+    "title": "ノートブックが指定されていません",
+    "detail": "エクスポートするノートブックをサイドバーで選択してください"
+  },
+  "started": {
+    "title": "ノートのエクスポートを開始しました",
+    "detail": "しばらく時間がかかる場合があります"
+  },
+  "completed": "ノートのエクスポートが完了しました",
+  "notebookCompleted": {
+    "title": "「{{notebook}}」のノートをエクスポートしました",
+    "detail": "保存先: {{path}}"
+  },
+  "dialog": {
+    "destination": "保存先のフォルダを選択",
+    "notebookDestination": "ノートブック「{{notebook}}」の保存先のフォルダを選択",
+    "save": "HTMLファイルを保存",
+    "htmlFiles": "HTMLファイル",
+    "allFiles": "全てのファイル"
+  },
+  "failed": {
+    "export": "HTML形式でのエクスポートに失敗しました",
+    "save": "HTML形式での保存に失敗しました",
+    "copy": "HTMLとしてコピーできませんでした",
+    "copySimple": "シンプルなHTMLとしてコピーできませんでした",
+    "exportNotebook": "ノートブックのエクスポートに失敗しました"
+  }
+}

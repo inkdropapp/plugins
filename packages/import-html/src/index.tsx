@@ -2,7 +2,7 @@ import type { CommandEvent, Environment, IInkdropPlugin } from '@inkdropapp/type
 import { useModal, logger, path } from 'inkdrop'
 import { useEffect, useCallback, useState } from 'react'
 
-import { getEnv, setEnv } from './env.js'
+import { getEnv, setEnv, t } from './env.js'
 import { ImportHTMLWizardDialog } from './import-wizard-dialog.js'
 import type { WizardStep } from './import-wizard-dialog.js'
 import { openImportDialog, importHTMLFromMultipleFiles } from './importer.js'
@@ -31,14 +31,14 @@ const ImportHTMLPlugin = () => {
   const importFiles = useCallback(
     async (paths: string[], destBookId: string) => {
       setStep('progress')
-      setStatus('Importing files..')
+      setStatus(t('progress.importing'))
       try {
         await importHTMLFromMultipleFiles(paths, destBookId, filePath => {
           setProcessingFilePath(filePath)
-          setStatus(`Importing file.. ${path.basename(filePath)}`)
+          setStatus(t('progress.importingFile', { file: path.basename(filePath) }))
         })
-        getEnv().notifications.addSuccess('Import HTML files', {
-          detail: `Successfully imported ${paths.length} HTML files!`,
+        getEnv().notifications.addSuccess(t('completed.title'), {
+          detail: t('completed.detail', { count: paths.length }),
           dismissable: true
         })
         wizardDialog.close()
@@ -81,11 +81,11 @@ const ImportHTMLPlugin = () => {
   useEffect(() => {
     const sub = getEnv().commands.add(document.body, {
       'import-html:import-from-file': {
-        description: 'Import notes from HTML files',
+        description: t('commands.importFiles'),
         didDispatch: showDialog
       },
       'import-html:import-from-file-into-notebook': {
-        description: 'Import notes from HTML files into the selected notebook',
+        description: t('commands.importFilesIntoNotebook'),
         hiddenInCommandPalette: true,
         didDispatch: showDialogForNotebook
       }

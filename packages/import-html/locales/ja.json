@@ -1,0 +1,29 @@
+{
+  "commands": {
+    "importFiles": "HTMLファイルからノートをインポート",
+    "importFilesIntoNotebook": "HTMLファイルから選択中のノートブックにノートをインポート"
+  },
+  "dialog": {
+    "openFiles": "HTMLファイルを開く",
+    "files": "HTMLファイル"
+  },
+  "wizard": {
+    "title": "HTMLからノートをインポート",
+    "selectNotebook": "インポート先のノートブックを選択してください",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "import": "インポート"
+  },
+  "progress": {
+    "importing": "ファイルをインポート中…",
+    "importingFile": "ファイルをインポート中… {{file}}"
+  },
+  "completed": {
+    "title": "HTMLファイルのインポート",
+    "detail_other": "{{count}}個のHTMLファイルをインポートしました"
+  },
+  "failed": {
+    "title": "HTMLファイルのインポートに失敗しました",
+    "detail": "「{{path}}」の処理中に予期しないエラーが発生しました"
+  }
+}

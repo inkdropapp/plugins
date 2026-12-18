@@ -5,9 +5,15 @@
       "submenu": [
         {
           "label": "Import",
+          "localizedLabels": {
+            "ja": "インポート"
+          },
           "submenu": [
             {
               "label": "from HTML files..",
+              "localizedLabels": {
+                "ja": "HTMLファイルから…"
+              },
               "command": "import-html:import-from-file"
             }
           ]
@@ -19,9 +25,15 @@
     ".sidebar-menu .sidebar-menu-book-list-item, .sidebar-workspace-menu .sidebar-menu-book-list-item": [
       {
         "label": "Import",
+        "localizedLabels": {
+          "ja": "インポート"
+        },
         "submenu": [
           {
             "label": "from HTML files..",
+            "localizedLabels": {
+              "ja": "HTMLファイルから…"
+            },
             "command": "import-html:import-from-file-into-notebook"
           }
         ]

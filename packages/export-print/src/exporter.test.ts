@@ -42,6 +42,7 @@ function createEnv({
   })
   const addInfo = vi.fn()
   const env = {
+    i18n: { getTranslator: () => (key: string) => key },
     store: {
       getState: () => ({
         noteListBar: { actionTargetNoteIds: selectedNoteIds },

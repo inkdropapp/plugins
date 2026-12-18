@@ -3,6 +3,7 @@ import { models } from 'inkdrop'
 
 import { exportAll, exportMultipleNotes, exportNotesInBook, exportSingleNote } from './exporter.js'
 import { notifyFailure } from './notify-failure.js'
+import { getTranslator } from './translator.js'
 
 class ExportAsMarkdownPlugin implements IInkdropPlugin {
   private env: Environment | undefined
@@ -12,11 +13,11 @@ class ExportAsMarkdownPlugin implements IInkdropPlugin {
     this.env = env
     this.subscription = env.commands.add(document.body, {
       'export-as-markdown:all': () =>
-        this.exportAll().catch(notifyFailure(env, 'Failed to export all notes')),
+        this.exportAll().catch(notifyFailure(env, 'failed.exportAll')),
       'export-as-markdown:selections': e =>
-        this.exportSelectedNotes(e).catch(notifyFailure(env, 'Failed to export as Markdown')),
+        this.exportSelectedNotes(e).catch(notifyFailure(env, 'failed.export')),
       'export-as-markdown:notebook': e =>
-        this.exportBook(e).catch(notifyFailure(env, 'Failed to export the notebook'))
+        this.exportBook(e).catch(notifyFailure(env, 'failed.exportNotebook'))
     })
   }
 
@@ -38,6 +39,7 @@ class ExportAsMarkdownPlugin implements IInkdropPlugin {
 
   async exportSelectedNotes(e: CommandEvent) {
     const env = this.getEnv()
+    const t = getTranslator(env)
     const { noteListBar, editingNote } = env.store.getState()
     const { actionTargetNoteIds } = noteListBar
     const noteIds: string[] = e.detail?.noteId
@@ -50,7 +52,7 @@ class ExportAsMarkdownPlugin implements IInkdropPlugin {
     if (noteIds.length > 1) {
       const exported = await exportMultipleNotes(env, noteIds)
       if (exported) {
-        env.notifications.addInfo('Exporting notes completed', {
+        env.notifications.addInfo(t('completed'), {
           detail: '',
           dismissable: true
         })
@@ -59,8 +61,8 @@ class ExportAsMarkdownPlugin implements IInkdropPlugin {
       const note = (await models.Note.loadWithId(noteIds[0])).toObject()
       await exportSingleNote(env, note)
     } else {
-      env.notifications.addError('No note opened', {
-        detail: 'Please open a note to export',
+      env.notifications.addError(t('noNote.title'), {
+        detail: t('noNote.detail'),
         dismissable: true
       })
     }
@@ -68,6 +70,7 @@ class ExportAsMarkdownPlugin implements IInkdropPlugin {
 
   async exportBook(e: CommandEvent) {
     const env = this.getEnv()
+    const t = getTranslator(env)
     const {
       bookList: { bookForContextMenu }
     } = env.store.getState()
@@ -75,8 +78,8 @@ class ExportAsMarkdownPlugin implements IInkdropPlugin {
     if (bookId) {
       await exportNotesInBook(env, bookId)
     } else {
-      env.notifications.addError('No notebook specified', {
-        detail: 'Please select a notebook to export on sidebar',
+      env.notifications.addError(t('noNotebook.title'), {
+        detail: t('noNotebook.detail'),
         dismissable: true
       })
     }
