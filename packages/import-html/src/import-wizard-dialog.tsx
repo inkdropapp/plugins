@@ -1,4 +1,4 @@
-import { getEnv } from './env.js'
+import { getEnv, t } from './env.js'
 import { ImportWizardNotebookStep } from './import-wizard-notebook-step.js'
 import { ImportWizardProgressStep } from './import-wizard-progress-step.js'
 
@@ -35,7 +35,7 @@ export const ImportHTMLWizardDialog = ({
       onEscKeyDown={modal.close}
       className={`import-html-wizard-dialog import-html-wizard-dialog--${step}`}
     >
-      <Dialog.Title>Import Notes from HTML</Dialog.Title>
+      <Dialog.Title>{t('wizard.title')}</Dialog.Title>
       {step === 'notebook' && (
         <ImportWizardNotebookStep
           selectedBookId={selectedBookId}

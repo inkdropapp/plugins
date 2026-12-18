@@ -9,6 +9,7 @@ import {
   exportNotesInBook
 } from './exporter.js'
 import { notifyFailure } from './notify-failure.js'
+import { getTranslator } from './translator.js'
 
 class ExportAsHtmlPlugin implements IInkdropPlugin {
   private env: Environment | undefined
@@ -18,13 +19,13 @@ class ExportAsHtmlPlugin implements IInkdropPlugin {
     this.env = env
     this.subscription = env.commands.add(document.body, {
       'export-as-html:selections': e =>
-        this.exportAsHtmlCommand(e).catch(notifyFailure(env, 'Failed to export as HTML')),
+        this.exportAsHtmlCommand(e).catch(notifyFailure(env, 'failed.export')),
       'export-as-html:copy': e =>
-        this.copyAsHtmlCommand(e).catch(notifyFailure(env, 'Failed to copy as HTML')),
+        this.copyAsHtmlCommand(e).catch(notifyFailure(env, 'failed.copy')),
       'export-as-html:copy-simple': e =>
-        this.copyAsSimpleHtmlCommand(e).catch(notifyFailure(env, 'Failed to copy as simple HTML')),
+        this.copyAsSimpleHtmlCommand(e).catch(notifyFailure(env, 'failed.copySimple')),
       'export-as-html:notebook': e =>
-        this.exportNotebook(e).catch(notifyFailure(env, 'Failed to export the notebook'))
+        this.exportNotebook(e).catch(notifyFailure(env, 'failed.exportNotebook'))
     })
   }
 
@@ -42,6 +43,7 @@ class ExportAsHtmlPlugin implements IInkdropPlugin {
 
   async exportAsHtmlCommand(e: CommandEvent) {
     const env = this.getEnv()
+    const t = getTranslator(env)
     const { noteListBar, editingNote } = env.store.getState()
     const { actionTargetNoteIds } = noteListBar
     const noteIds: string[] = e.detail?.noteId
@@ -52,13 +54,13 @@ class ExportAsHtmlPlugin implements IInkdropPlugin {
           ? [editingNote._id]
           : []
     if (noteIds.length > 1) {
-      env.notifications.addInfo('Exporting notes started', {
-        detail: 'It may take a while..',
+      env.notifications.addInfo(t('started.title'), {
+        detail: t('started.detail'),
         dismissable: true
       })
       const exported = await exportMultipleNotesAsHtml(env, noteIds)
       if (exported) {
-        env.notifications.addInfo('Exporting notes completed', {
+        env.notifications.addInfo(t('completed'), {
           detail: '',
           dismissable: true
         })
@@ -67,8 +69,8 @@ class ExportAsHtmlPlugin implements IInkdropPlugin {
       const note = (await models.Note.loadWithId(noteIds[0])).toObject()
       await exportNoteAsHtml(env, note)
     } else {
-      env.notifications.addError('No note opened', {
-        detail: 'Please open a note to export as HTML',
+      env.notifications.addError(t('noNote.title'), {
+        detail: t('noNote.detail'),
         dismissable: true
       })
     }
@@ -98,6 +100,7 @@ class ExportAsHtmlPlugin implements IInkdropPlugin {
 
   async exportNotebook(e: CommandEvent) {
     const env = this.getEnv()
+    const t = getTranslator(env)
     const {
       bookList: { bookForContextMenu }
     } = env.store.getState()
@@ -105,8 +108,8 @@ class ExportAsHtmlPlugin implements IInkdropPlugin {
     if (bookId) {
       await exportNotesInBook(env, bookId)
     } else {
-      env.notifications.addError('No notebook specified', {
-        detail: 'Please select a notebook to export on sidebar',
+      env.notifications.addError(t('noNotebook.title'), {
+        detail: t('noNotebook.detail'),
         dismissable: true
       })
     }

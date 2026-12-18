@@ -9,8 +9,8 @@ class ExportPrintPlugin implements IInkdropPlugin {
   activate(env: Environment) {
     this.subscription = env.commands.add(document.body, {
       'export-print:export-as-pdf': e =>
-        exportAsPDFCommand(env, e).catch(notifyFailure(env, 'Failed to export as PDF')),
-      'export-print:print': () => printCommand(env).catch(notifyFailure(env, 'Failed to print'))
+        exportAsPDFCommand(env, e).catch(notifyFailure(env, 'failed.export')),
+      'export-print:print': () => printCommand(env).catch(notifyFailure(env, 'failed.print'))
     })
   }
 

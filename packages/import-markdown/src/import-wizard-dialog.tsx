@@ -1,4 +1,4 @@
-import { getEnv } from './env.js'
+import { getEnv, t } from './env.js'
 import { ImportWizardNotebookStep } from './import-wizard-notebook-step.js'
 import { ImportWizardProgressStep } from './import-wizard-progress-step.js'
 import { ImportWizardScanningStep } from './import-wizard-scanning-step.js'
@@ -46,12 +46,12 @@ export const ImportMarkdownWizardDialog = ({
       onEscKeyDown={modal.close}
       className={`import-markdown-wizard-dialog import-markdown-wizard-dialog--${step}`}
     >
-      <Dialog.Title>Import Notes from Markdown</Dialog.Title>
+      <Dialog.Title>{t('wizard.title')}</Dialog.Title>
       {step === 'scanning' && <ImportWizardScanningStep status={status} onCancel={modal.close} />}
       {step === 'stats' && (
         <ImportWizardStatsStep
           preview={preview}
-          nextLabel={isDestinationPreset ? 'Import' : 'Next'}
+          nextLabel={isDestinationPreset ? t('wizard.import') : t('wizard.next')}
           onCancel={modal.close}
           onNext={onNext}
         />

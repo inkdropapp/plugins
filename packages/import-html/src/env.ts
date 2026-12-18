@@ -1,4 +1,4 @@
-import type { Environment } from '@inkdropapp/types'
+import type { Environment, Translator } from '@inkdropapp/types'
 
 /**
  * Captures the `Environment` instance handed to `activate()` so the plugin's
@@ -17,3 +17,7 @@ export function getEnv(): Environment {
   }
   return captured
 }
+
+/** Looks up a message in this plugin's `locales` folder. */
+export const t: Translator = (key, values) =>
+  getEnv().i18n.getTranslator('import-html')(key, values)

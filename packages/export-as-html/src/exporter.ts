@@ -2,6 +2,7 @@ import type { Environment, ModelNote } from '@inkdropapp/types'
 import { exportUtils, logger, models, path } from 'inkdrop'
 
 import { errorMessage } from './notify-failure.js'
+import { getTranslator } from './translator.js'
 
 type Note = ReturnType<ModelNote['toObject']>
 
@@ -21,8 +22,9 @@ export async function exportMultipleNotesAsHtml(
   env: Environment,
   noteIds: string[]
 ): Promise<boolean> {
+  const t = getTranslator(env)
   const { filePaths } = await env.dialog.showOpenDialog({
-    title: 'Select Destination Directory',
+    title: t('dialog.destination'),
     properties: ['openDirectory']
   })
   const [destDir] = filePaths
@@ -37,13 +39,14 @@ export async function exportMultipleNotesAsHtml(
 }
 
 export async function exportNoteAsHtml(env: Environment, note: Note, pathToSave?: string) {
+  const t = getTranslator(env)
   if (typeof pathToSave !== 'string') {
     const res = await env.dialog.showSaveDialog({
-      title: 'Save HTML file',
+      title: t('dialog.save'),
       defaultPath: exportUtils.sanitizeFileName(note.title, { extension: '.html' }),
       filters: [
-        { name: 'HTML Files', extensions: ['html'] },
-        { name: 'All Files', extensions: ['*'] }
+        { name: t('dialog.htmlFiles'), extensions: ['html'] },
+        { name: t('dialog.allFiles'), extensions: ['*'] }
       ]
     })
     pathToSave = res.filePath
@@ -56,7 +59,7 @@ export async function exportNoteAsHtml(env: Environment, note: Note, pathToSave?
       await exportUtils.exportNoteAsHtml(note, destDir, fileName)
     } catch (e) {
       logger.error('Failed to save HTML:', e)
-      env.notifications.addError('Failed to save as HTML', {
+      env.notifications.addError(t('failed.save'), {
         detail: errorMessage(e),
         dismissable: true
       })
@@ -74,7 +77,7 @@ export async function copyNoteAsHtml(env: Environment, note: Note) {
     env.clipboard.write({ html, text: html })
   } catch (e) {
     logger.error('Failed to copy as html:', e)
-    env.notifications.addError('Failed to copy as html', {
+    env.notifications.addError(getTranslator(env)('failed.copy'), {
       detail: errorMessage(e),
       dismissable: true
     })
@@ -91,7 +94,7 @@ export async function copyNoteAsSimpleHtml(env: Environment, note: Note) {
     env.clipboard.write({ html, text: html })
   } catch (e) {
     logger.error('Failed to copy as simple html:', e)
-    env.notifications.addError('Failed to copy as simple html', {
+    env.notifications.addError(getTranslator(env)('failed.copySimple'), {
       detail: errorMessage(e),
       dismissable: true
     })
@@ -99,25 +102,26 @@ export async function copyNoteAsSimpleHtml(env: Environment, note: Note) {
 }
 
 export async function exportNotesInBook(env: Environment, bookId: string) {
+  const t = getTranslator(env)
   const book = findBookFromTree(bookId, env.store.getState().books.tree)
   if (!book) {
     throw new Error('Notebook not found: ' + bookId)
   }
   const { filePaths: pathArrayToSave } = await env.dialog.showOpenDialog({
-    title: `Select a directory to export a book "${book.name}"`,
+    title: t('dialog.notebookDestination', { notebook: book.name }),
     properties: ['openDirectory', 'createDirectory']
   })
   if (pathArrayToSave instanceof Array && pathArrayToSave.length > 0) {
     const [pathToSave] = pathArrayToSave
     try {
       await exportBook(env, pathToSave, book, { createBookDir: false })
-      env.notifications.addInfo(`Finished exporting notes in "${book.name}"`, {
-        detail: 'Directory: ' + pathToSave,
+      env.notifications.addInfo(t('notebookCompleted.title', { notebook: book.name }), {
+        detail: t('notebookCompleted.detail', { path: pathToSave }),
         dismissable: true
       })
     } catch (e) {
       logger.error('Failed to export:', e)
-      env.notifications.addError('Failed to export', {
+      env.notifications.addError(t('failed.exportNotebook'), {
         detail: errorMessage(e),
         dismissable: true
       })

@@ -1,11 +1,14 @@
 import type { CommandEvent, Environment, ModelNote } from '@inkdropapp/types'
 import { exportUtils, models, path } from 'inkdrop'
 
+import { getTranslator } from './translator.js'
+
 type Note = ReturnType<ModelNote['toObject']>
 
 const PRINT_CANCELED_REASON = 'Print job canceled'
 
 export async function exportAsPDFCommand(env: Environment, e: CommandEvent) {
+  const t = getTranslator(env)
   const { noteListBar, editingNote } = env.store.getState()
   const { actionTargetNoteIds } = noteListBar
   const noteIds: string[] = e.detail?.noteId
@@ -18,7 +21,7 @@ export async function exportAsPDFCommand(env: Environment, e: CommandEvent) {
   if (noteIds.length > 1) {
     const exported = await exportMultipleNotesAsPDF(env, noteIds)
     if (exported) {
-      env.notifications.addInfo('Exporting notes completed', {
+      env.notifications.addInfo(t('completed'), {
         detail: '',
         dismissable: true
       })
@@ -27,20 +30,21 @@ export async function exportAsPDFCommand(env: Environment, e: CommandEvent) {
     const note = (await models.Note.loadWithId(noteIds[0])).toObject()
     await exportAsPDF(env, note)
   } else {
-    env.notifications.addError('No note opened', {
-      detail: 'Please open a note to export as PDF',
+    env.notifications.addError(t('noNote.title'), {
+      detail: t('noNote.exportDetail'),
       dismissable: true
     })
   }
 }
 
 export async function printCommand(env: Environment) {
+  const t = getTranslator(env)
   const { editingNote } = env.store.getState()
   if (editingNote) {
     await print(env, editingNote)
   } else {
-    env.notifications.addError('No note opened', {
-      detail: 'Please open a note to export',
+    env.notifications.addError(t('noNote.title'), {
+      detail: t('noNote.printDetail'),
       dismissable: true
     })
   }
@@ -54,7 +58,7 @@ export async function printCommand(env: Environment) {
  */
 async function exportMultipleNotesAsPDF(env: Environment, noteIds: string[]): Promise<boolean> {
   const { filePaths } = await env.dialog.showOpenDialog({
-    title: 'Select Destination Directory',
+    title: getTranslator(env)('dialog.destination'),
     properties: ['openDirectory']
   })
   const [destDir] = filePaths
@@ -81,12 +85,13 @@ async function unusedPDFPath(env: Environment, destDir: string, title: string): 
  * @throws When the PDF fails to export.
  */
 export async function exportAsPDF(env: Environment, note: Note) {
+  const t = getTranslator(env)
   const { filePath } = await env.dialog.showSaveDialog({
-    title: 'Save PDF file',
+    title: t('dialog.save'),
     defaultPath: exportUtils.sanitizeFileName(note.title, { extension: '.pdf' }),
     filters: [
-      { name: 'PDF Files', extensions: ['pdf'] },
-      { name: 'All Files', extensions: ['*'] }
+      { name: t('dialog.pdfFiles'), extensions: ['pdf'] },
+      { name: t('dialog.allFiles'), extensions: ['*'] }
     ]
   })
   if (filePath) await writePDF(note, filePath)
@@ -104,7 +109,7 @@ export async function print(env: Environment, note: Note) {
     printBackground: true
   })
   if (!success && failureReason !== PRINT_CANCELED_REASON) {
-    env.notifications.addError('Failed to print', {
+    env.notifications.addError(getTranslator(env)('failed.print'), {
       detail: failureReason,
       dismissable: true
     })

@@ -2,7 +2,7 @@ import type { CommandEvent, Environment, IInkdropPlugin } from '@inkdropapp/type
 import { useModal, logger, path } from 'inkdrop'
 import { useEffect, useCallback, useState } from 'react'
 
-import { getEnv, setEnv } from './env.js'
+import { getEnv, setEnv, t } from './env.js'
 import { ImportMarkdownWizardDialog } from './import-wizard-dialog.js'
 import type { WizardStep } from './import-wizard-dialog.js'
 import type { ImportPreview } from './importer.js'
@@ -56,7 +56,7 @@ const ImportMarkdownPlugin = () => {
       setSelectedBookId(destBookId)
       setIsDestinationPreset(destBookId !== null)
       setImportError(null)
-      setStatus('Scanning files..')
+      setStatus(t('progress.scanning'))
       setStep('scanning')
       wizardDialog.show()
 
@@ -83,7 +83,7 @@ const ImportMarkdownPlugin = () => {
 
   const handleImport = useCallback(async () => {
     setStep('progress')
-    setStatus('Importing files..')
+    setStatus(t('progress.importing'))
     try {
       let noteCount = 0
       await importMarkdownFromMultipleFilesAndDirectories(
@@ -91,13 +91,13 @@ const ImportMarkdownPlugin = () => {
         selectedBookId,
         (filePath, { isDirectory }) => {
           setProcessingFilePath(filePath)
-          setStatus(`Importing file.. ${path.basename(filePath)}`)
+          setStatus(t('progress.importingFile', { file: path.basename(filePath) }))
           if (!isDirectory) ++noteCount
         },
         { root: true }
       )
-      getEnv().notifications.addSuccess('Import Markdown files', {
-        detail: `Successfully imported ${noteCount} Markdown files!`,
+      getEnv().notifications.addSuccess(t('completed.title'), {
+        detail: t('completed.detail', { count: noteCount }),
         dismissable: true
       })
       wizardDialog.close()
@@ -114,20 +114,20 @@ const ImportMarkdownPlugin = () => {
   useEffect(() => {
     const sub = getEnv().commands.add(document.body, {
       'import-markdown:import-from-file': {
-        description: 'Import notes from Markdown files',
+        description: t('commands.importFiles'),
         didDispatch: showFileDialog
       },
       'import-markdown:import-from-directory': {
-        description: 'Import notes from Markdown folders',
+        description: t('commands.importFolders'),
         didDispatch: showFolderDialog
       },
       'import-markdown:import-from-file-into-notebook': {
-        description: 'Import notes from Markdown files into the selected notebook',
+        description: t('commands.importFilesIntoNotebook'),
         hiddenInCommandPalette: true,
         didDispatch: showFileDialogForNotebook
       },
       'import-markdown:import-from-directory-into-notebook': {
-        description: 'Import notes from Markdown folders into the selected notebook',
+        description: t('commands.importFoldersIntoNotebook'),
         hiddenInCommandPalette: true,
         didDispatch: showFolderDialogForNotebook
       }

@@ -5,9 +5,24 @@
       "submenu": [
         {
           "label": "Export",
+          "localizedLabels": {
+            "ja": "エクスポート"
+          },
           "submenu": [
-            { "label": "As PDF..", "command": "export-print:export-as-pdf" },
-            { "label": "Print..", "command": "export-print:print" }
+            {
+              "label": "As PDF..",
+              "localizedLabels": {
+                "ja": "PDF形式…"
+              },
+              "command": "export-print:export-as-pdf"
+            },
+            {
+              "label": "Print..",
+              "localizedLabels": {
+                "ja": "印刷…"
+              },
+              "command": "export-print:print"
+            }
           ]
         }
       ]
@@ -15,10 +30,38 @@
   ],
   "context-menu": {
     ".note-list-bar .note-list-item-view, .editor-header-more .menu": [
-      { "label": "Export As PDF..", "command": "export-print:export-as-pdf" }
+      {
+        "label": "Export",
+        "localizedLabels": {
+          "ja": "エクスポート"
+        },
+        "submenu": [
+          {
+            "label": "As PDF..",
+            "localizedLabels": {
+              "ja": "PDF形式…"
+            },
+            "command": "export-print:export-as-pdf"
+          }
+        ]
+      }
     ],
     ".note-list-bar:not(.multiple-selection) .note-list-item-view, .editor-header-more .menu": [
-      { "label": "Print..", "command": "export-print:print" }
+      {
+        "label": "Export",
+        "localizedLabels": {
+          "ja": "エクスポート"
+        },
+        "submenu": [
+          {
+            "label": "Print..",
+            "localizedLabels": {
+              "ja": "印刷…"
+            },
+            "command": "export-print:print"
+          }
+        ]
+      }
     ]
   }
 }

@@ -1,4 +1,4 @@
-import { getEnv } from './env.js'
+import { getEnv, t } from './env.js'
 
 type Props = {
   selectedBookId: string | null
@@ -22,21 +22,21 @@ export const ImportWizardNotebookStep = ({
     <>
       <Dialog.Content flex>
         <div className="ui message" style={{ flex: '0 0' }}>
-          Please select a target notebook
+          {t('wizard.selectNotebook')}
         </div>
         <NotebookListBar onItemSelect={onSelectNotebook} />
       </Dialog.Content>
       <Dialog.Actions className="space-between">
         <span>
           <button className="ui button" onClick={onCancel}>
-            Cancel
+            {t('wizard.cancel')}
           </button>
           <button className="ui button" onClick={onBack}>
-            Back
+            {t('wizard.back')}
           </button>
         </span>
         <button className="ui primary button" disabled={!selectedBookId} onClick={onImport}>
-          Import
+          {t('wizard.import')}
         </button>
       </Dialog.Actions>
     </>

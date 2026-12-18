@@ -1,0 +1,33 @@
+{
+  "noNote": {
+    "title": "No note opened",
+    "detail": "Please open a note to export as HTML"
+  },
+  "noNotebook": {
+    "title": "No notebook specified",
+    "detail": "Please select a notebook to export on sidebar"
+  },
+  "started": {
+    "title": "Exporting notes started",
+    "detail": "It may take a while.."
+  },
+  "completed": "Exporting notes completed",
+  "notebookCompleted": {
+    "title": "Finished exporting notes in \"{{notebook}}\"",
+    "detail": "Directory: {{path}}"
+  },
+  "dialog": {
+    "destination": "Select Destination Directory",
+    "notebookDestination": "Select a directory to export a book \"{{notebook}}\"",
+    "save": "Save HTML file",
+    "htmlFiles": "HTML Files",
+    "allFiles": "All Files"
+  },
+  "failed": {
+    "export": "Failed to export as HTML",
+    "save": "Failed to save as HTML",
+    "copy": "Failed to copy as HTML",
+    "copySimple": "Failed to copy as simple HTML",
+    "exportNotebook": "Failed to export the notebook"
+  }
+}

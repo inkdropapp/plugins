@@ -1,0 +1,18 @@
+{
+  "noNote": {
+    "title": "ノートが開かれていません",
+    "exportDetail": "PDF形式でエクスポートするノートを開いてください",
+    "printDetail": "印刷するノートを開いてください"
+  },
+  "completed": "ノートのエクスポートが完了しました",
+  "dialog": {
+    "destination": "保存先のフォルダを選択",
+    "save": "PDFファイルを保存",
+    "pdfFiles": "PDFファイル",
+    "allFiles": "全てのファイル"
+  },
+  "failed": {
+    "export": "PDF形式でのエクスポートに失敗しました",
+    "print": "印刷に失敗しました"
+  }
+}

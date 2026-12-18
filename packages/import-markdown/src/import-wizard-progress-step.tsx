@@ -1,4 +1,4 @@
-import { getEnv } from './env.js'
+import { getEnv, t } from './env.js'
 
 type Props = {
   status: string
@@ -20,17 +20,14 @@ export const ImportWizardProgressStep = ({
       <>
         <Dialog.Content>
           <div className="ui error message">
-            <div className="header">Failed to import the Markdown file</div>
-            <p>
-              An unexpected error happened while processing &quot;
-              <code>{importingFilePath}</code>&quot;.
-            </p>
+            <div className="header">{t('failed.title')}</div>
+            <p>{t('failed.detail', { path: importingFilePath })}</p>
             <pre>{importError.stack}</pre>
           </div>
         </Dialog.Content>
         <Dialog.Actions className="right aligned">
           <button className="ui button" onClick={onClose}>
-            Close
+            {t('wizard.close')}
           </button>
         </Dialog.Actions>
       </>

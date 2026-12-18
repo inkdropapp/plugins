@@ -1,0 +1,48 @@
+{
+  "commands": {
+    "importFiles": "Markdownファイルからノートをインポート",
+    "importFilesIntoNotebook": "Markdownファイルから選択中のノートブックにノートをインポート",
+    "importFolders": "Markdownフォルダからノートをインポート",
+    "importFoldersIntoNotebook": "Markdownフォルダから選択中のノートブックにノートをインポート"
+  },
+  "dialog": {
+    "openFiles": "Markdownファイルを開く",
+    "files": "Markdownファイル",
+    "openFolders": "Markdownフォルダを開く",
+    "allFiles": "全てのファイル"
+  },
+  "wizard": {
+    "title": "Markdownからノートをインポート",
+    "selectNotebook": "インポート先のノートブックを選択してください",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "import": "インポート",
+    "back": "戻る",
+    "next": "次へ"
+  },
+  "progress": {
+    "importing": "ファイルをインポート中…",
+    "importingFile": "ファイルをインポート中… {{file}}",
+    "scanning": "ファイルをスキャン中…"
+  },
+  "completed": {
+    "title": "Markdownファイルのインポート",
+    "detail_other": "{{count}}個のMarkdownファイルをインポートしました"
+  },
+  "failed": {
+    "title": "Markdownファイルのインポートに失敗しました",
+    "detail": "「{{path}}」の処理中に予期しないエラーが発生しました"
+  },
+  "preview": {
+    "markdownFiles_other": "{{count}}個のMarkdownファイル",
+    "images_other": "{{count}}枚の画像",
+    "files_other": "{{count}}個のファイル",
+    "summary": "{{files}}をインポートします（合計{{size}}）:",
+    "summaryWithImages": "{{files}}と{{images}}をインポートします（合計{{size}}）:",
+    "directFiles_other": "{{count}}個のファイル（新規ノートブックは作成しません）"
+  },
+  "oversized": {
+    "title": "次のファイルはサイズが大きすぎます:",
+    "detail": "{{limit}}MBを超えるファイルはインポートできません。続けるには、これらのファイルを取り除いてください。"
+  }
+}

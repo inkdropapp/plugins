@@ -5,11 +5,29 @@
       "submenu": [
         {
           "label": "Export",
+          "localizedLabels": {
+            "ja": "エクスポート"
+          },
           "submenu": [
-            { "label": "As HTML..", "command": "export-as-html:selections" },
-            { "label": "Copy As HTML", "command": "export-as-html:copy" },
+            {
+              "label": "As HTML..",
+              "localizedLabels": {
+                "ja": "HTML形式…"
+              },
+              "command": "export-as-html:selections"
+            },
+            {
+              "label": "Copy As HTML",
+              "localizedLabels": {
+                "ja": "HTMLとしてコピー"
+              },
+              "command": "export-as-html:copy"
+            },
             {
               "label": "Copy As Simple HTML",
+              "localizedLabels": {
+                "ja": "シンプルなHTMLとしてコピー"
+              },
               "command": "export-as-html:copy-simple"
             }
           ]
@@ -19,19 +37,61 @@
   ],
   "context-menu": {
     ".note-list-bar .note-list-item-view, .editor-header-more .menu": [
-      { "label": "Export As HTML..", "command": "export-as-html:selections" }
+      {
+        "label": "Export",
+        "localizedLabels": {
+          "ja": "エクスポート"
+        },
+        "submenu": [
+          {
+            "label": "As HTML..",
+            "localizedLabels": {
+              "ja": "HTML形式…"
+            },
+            "command": "export-as-html:selections"
+          }
+        ]
+      }
     ],
     ".note-list-bar:not(.multiple-selection) .note-list-item-view, .editor-header-more .menu": [
-      { "label": "Copy As HTML", "command": "export-as-html:copy" },
       {
-        "label": "Copy As Simple HTML",
-        "command": "export-as-html:copy-simple"
+        "label": "Export",
+        "localizedLabels": {
+          "ja": "エクスポート"
+        },
+        "submenu": [
+          {
+            "label": "Copy As HTML",
+            "localizedLabels": {
+              "ja": "HTMLとしてコピー"
+            },
+            "command": "export-as-html:copy"
+          },
+          {
+            "label": "Copy As Simple HTML",
+            "localizedLabels": {
+              "ja": "シンプルなHTMLとしてコピー"
+            },
+            "command": "export-as-html:copy-simple"
+          }
+        ]
       }
     ],
     ".sidebar-menu .sidebar-menu-book-list-item, .sidebar-book-filter-menu .sidebar-menu-book-list-item": [
       {
         "label": "Export",
-        "submenu": [{ "label": "As HTML..", "command": "export-as-html:notebook" }]
+        "localizedLabels": {
+          "ja": "エクスポート"
+        },
+        "submenu": [
+          {
+            "label": "As HTML..",
+            "localizedLabels": {
+              "ja": "HTML形式…"
+            },
+            "command": "export-as-html:notebook"
+          }
+        ]
       }
     ]
   }

@@ -1,6 +1,6 @@
 import { maxAttachmentFileSize } from 'inkdrop-model'
 
-import { getEnv } from './env.js'
+import { getEnv, t } from './env.js'
 import type { ImportPreview, NotebookImportPreviewNode } from './importer.js'
 
 type Props = {
@@ -29,14 +29,14 @@ const NotebookPreviewItem = ({ node }: { node: NotebookImportPreviewNode }) => {
       <ul>
         {node.isNotebook && (
           <li>
-            <StreamlineIcon name="common-file-text" className="inline" /> {node.fileCount}&nbsp;
-            {node.fileCount === 1 ? 'file' : 'files'}
+            <StreamlineIcon name="common-file-text" className="inline" />{' '}
+            {t('preview.files', { count: node.fileCount })}
           </li>
         )}
         {node.imageCount > 0 && (
           <li>
-            <StreamlineIcon name="picture-sun" className="inline" /> {node.imageCount}&nbsp;
-            {node.imageCount === 1 ? 'image' : 'images'} ({formatFileSize(node.imageSize)})
+            <StreamlineIcon name="picture-sun" className="inline" />{' '}
+            {t('preview.images', { count: node.imageCount })} ({formatFileSize(node.imageSize)})
           </li>
         )}
         {node.children.map(child => (
@@ -56,11 +56,8 @@ export const ImportWizardStatsStep = ({ preview, nextLabel, onCancel, onNext }: 
       <>
         <Dialog.Content overflow="auto">
           <div className="ui error message">
-            <div className="header">The following files are too large:</div>
-            <p>
-              Files larger than {maxAttachmentFileSize / 1024 / 1024} MB cannot be imported. Please
-              remove them to proceed.
-            </p>
+            <div className="header">{t('oversized.title')}</div>
+            <p>{t('oversized.detail', { limit: maxAttachmentFileSize / 1024 / 1024 })}</p>
             <code>
               {preview.oversizedFiles.map(e => (
                 <div key={e}>{e}</div>
@@ -70,7 +67,7 @@ export const ImportWizardStatsStep = ({ preview, nextLabel, onCancel, onNext }: 
         </Dialog.Content>
         <Dialog.Actions className="right aligned">
           <button className="ui button" onClick={onCancel}>
-            Close
+            {t('wizard.close')}
           </button>
         </Dialog.Actions>
       </>
@@ -81,23 +78,18 @@ export const ImportWizardStatsStep = ({ preview, nextLabel, onCancel, onNext }: 
     <>
       <Dialog.Content overflow="auto">
         <div>
-          Going to import <strong>{preview.mdFileCount}</strong> Markdown file
-          {preview.mdFileCount === 1 ? '' : 's'}
-          {preview.imageCount > 0 && (
-            <>
-              &nbsp;and <strong>{preview.imageCount}</strong> image
-              {preview.imageCount === 1 ? '' : 's'}
-            </>
-          )}
-          &nbsp;({formatFileSize(preview.totalSize)} total):
+          {t(preview.imageCount > 0 ? 'preview.summaryWithImages' : 'preview.summary', {
+            files: t('preview.markdownFiles', { count: preview.mdFileCount }),
+            images: t('preview.images', { count: preview.imageCount }),
+            size: formatFileSize(preview.totalSize)
+          })}
         </div>
         {(preview.directFileCount > 0 || preview.notebooks.length > 0) && (
           <ul className="ui message import-markdown-notebook-preview-list">
             {preview.directFileCount > 0 && (
               <li>
                 <StreamlineIcon name="common-file-text" className="inline" />{' '}
-                {preview.directFileCount} file
-                {preview.directFileCount === 1 ? '' : 's'} — no new notebook
+                {t('preview.directFiles', { count: preview.directFileCount })}
               </li>
             )}
             {preview.notebooks.map(node => (
@@ -108,7 +100,7 @@ export const ImportWizardStatsStep = ({ preview, nextLabel, onCancel, onNext }: 
       </Dialog.Content>
       <Dialog.Actions className="space-between">
         <button className="ui button" onClick={onCancel}>
-          Cancel
+          {t('wizard.cancel')}
         </button>
         <button className="ui primary button" onClick={onNext}>
           {nextLabel}

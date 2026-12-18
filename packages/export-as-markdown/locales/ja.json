@@ -1,0 +1,32 @@
+{
+  "noNote": {
+    "title": "ノートが開かれていません",
+    "detail": "エクスポートするノートを開いてください"
+  },
+  "noNotebook": {
+    "title": "ノートブックが指定されていません",
+    "detail": "エクスポートするノートブックをサイドバーで選択してください"
+  },
+  "completed": "ノートのエクスポートが完了しました",
+  "notebookCompleted": {
+    "title": "「{{notebook}}」のノートをエクスポートしました",
+    "detail": "保存先: {{path}}"
+  },
+  "allCompleted": {
+    "title": "全てのノートをエクスポートしました",
+    "detail": "保存先: {{path}}"
+  },
+  "dialog": {
+    "destination": "保存先のフォルダを選択",
+    "notebookDestination": "ノートブック「{{notebook}}」の保存先のフォルダを選択",
+    "allDestination": "全てのノートの保存先のフォルダを選択",
+    "save": "Markdownファイルを保存",
+    "markdownFiles": "Markdownファイル"
+  },
+  "failed": {
+    "export": "Markdown形式でのエクスポートに失敗しました",
+    "exportNote": "ノートのエクスポートに失敗しました",
+    "exportNotebook": "ノートブックのエクスポートに失敗しました",
+    "exportAll": "全てのノートのエクスポートに失敗しました"
+  }
+}

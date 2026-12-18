@@ -2,6 +2,7 @@ import type { Environment, ModelNote } from '@inkdropapp/types'
 import { exportUtils, logger, models, path } from 'inkdrop'
 
 import { errorMessage } from './notify-failure.js'
+import { getTranslator } from './translator.js'
 
 type Note = ReturnType<ModelNote['toObject']>
 
@@ -12,8 +13,9 @@ type BookTreeNode = {
 }
 
 export async function exportAll(env: Environment) {
+  const t = getTranslator(env)
   const { filePaths: pathArrayToSave } = await env.dialog.showOpenDialog({
-    title: 'Select a directory to export all notes',
+    title: t('dialog.allDestination'),
     properties: ['openDirectory', 'createDirectory']
   })
   if (pathArrayToSave instanceof Array && pathArrayToSave.length > 0) {
@@ -24,13 +26,13 @@ export async function exportAll(env: Environment) {
         await exportBook(env, pathToSave, book)
       }
       logger.info('Finished exporting all notes')
-      env.notifications.addInfo('Finished exporting all notes', {
-        detail: 'Directory: ' + pathToSave,
+      env.notifications.addInfo(t('allCompleted.title'), {
+        detail: t('allCompleted.detail', { path: pathToSave }),
         dismissable: true
       })
     } catch (e) {
       logger.error('Failed to export:', e)
-      env.notifications.addError('Failed to export', {
+      env.notifications.addError(t('failed.exportAll'), {
         detail: errorMessage(e),
         dismissable: true
       })
@@ -39,25 +41,26 @@ export async function exportAll(env: Environment) {
 }
 
 export async function exportNotesInBook(env: Environment, bookId: string) {
+  const t = getTranslator(env)
   const book = findBookFromTree(bookId, env.store.getState().books.tree)
   if (!book) {
     throw new Error('Notebook not found: ' + bookId)
   }
   const { filePaths: pathArrayToSave } = await env.dialog.showOpenDialog({
-    title: `Select a directory to export a book "${book.name}"`,
+    title: t('dialog.notebookDestination', { notebook: book.name }),
     properties: ['openDirectory', 'createDirectory']
   })
   if (pathArrayToSave instanceof Array && pathArrayToSave.length > 0) {
     const [pathToSave] = pathArrayToSave
     try {
       await exportBook(env, pathToSave, book, { createBookDir: false })
-      env.notifications.addInfo(`Finished exporting notes in "${book.name}"`, {
-        detail: 'Directory: ' + pathToSave,
+      env.notifications.addInfo(t('notebookCompleted.title', { notebook: book.name }), {
+        detail: t('notebookCompleted.detail', { path: pathToSave }),
         dismissable: true
       })
     } catch (e) {
       logger.error('Failed to export:', e)
-      env.notifications.addError('Failed to export', {
+      env.notifications.addError(t('failed.exportNotebook'), {
         detail: errorMessage(e),
         dismissable: true
       })
@@ -66,10 +69,11 @@ export async function exportNotesInBook(env: Environment, bookId: string) {
 }
 
 export async function exportSingleNote(env: Environment, note: Note) {
+  const t = getTranslator(env)
   const { filePath: pathToSave } = await env.dialog.showSaveDialog({
-    title: 'Save Markdown File',
+    title: t('dialog.save'),
     defaultPath: exportUtils.sanitizeFileName(note.title, { extension: '.md' }),
-    filters: [{ name: 'Markdown Files', extensions: ['md'] }]
+    filters: [{ name: t('dialog.markdownFiles'), extensions: ['md'] }]
   })
   if (pathToSave) {
     try {
@@ -78,7 +82,7 @@ export async function exportSingleNote(env: Environment, note: Note) {
       await exportUtils.exportNoteAsMarkdown(note, destDir, fileName)
     } catch (e) {
       logger.error('Failed to export editing note:', e, note)
-      env.notifications.addError('Failed to export editing note', {
+      env.notifications.addError(t('failed.exportNote'), {
         detail: errorMessage(e),
         dismissable: true
       })
@@ -93,8 +97,9 @@ export async function exportSingleNote(env: Environment, note: Note) {
  * @throws When a note fails to load or export.
  */
 export async function exportMultipleNotes(env: Environment, noteIds: string[]): Promise<boolean> {
+  const t = getTranslator(env)
   const { filePaths } = await env.dialog.showOpenDialog({
-    title: 'Select Destination Directory',
+    title: t('dialog.destination'),
     properties: ['openDirectory']
   })
   const [destDir] = filePaths

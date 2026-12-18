@@ -1,0 +1,32 @@
+{
+  "noNote": {
+    "title": "No note opened",
+    "detail": "Please open a note to export"
+  },
+  "noNotebook": {
+    "title": "No notebook specified",
+    "detail": "Please select a notebook to export on sidebar"
+  },
+  "completed": "Exporting notes completed",
+  "notebookCompleted": {
+    "title": "Finished exporting notes in \"{{notebook}}\"",
+    "detail": "Directory: {{path}}"
+  },
+  "allCompleted": {
+    "title": "Finished exporting all notes",
+    "detail": "Directory: {{path}}"
+  },
+  "dialog": {
+    "destination": "Select Destination Directory",
+    "notebookDestination": "Select a directory to export a book \"{{notebook}}\"",
+    "allDestination": "Select a directory to export all notes",
+    "save": "Save Markdown File",
+    "markdownFiles": "Markdown Files"
+  },
+  "failed": {
+    "export": "Failed to export as Markdown",
+    "exportNote": "Failed to export editing note",
+    "exportNotebook": "Failed to export the notebook",
+    "exportAll": "Failed to export all notes"
+  }
+}
