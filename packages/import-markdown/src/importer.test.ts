@@ -6,7 +6,11 @@ import type { Environment, IPCDirEntry, IPCFileStat } from '@inkdropapp/types'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { setEnv } from './env'
-import { importMarkdownFromMultipleFilesAndDirectories, previewImport } from './importer'
+import {
+  importMarkdownFromMultipleFilesAndDirectories,
+  openImportDialog,
+  previewImport
+} from './importer'
 
 const MAX_ATTACHMENT_FILE_SIZE = vi.hoisted(() => 100)
 
@@ -93,6 +97,33 @@ beforeEach(() => {
 afterEach(() => {
   setEnv(undefined)
   fs.rmSync(rootDir, { recursive: true, force: true })
+})
+
+describe('openImportDialog', () => {
+  function openDialogOn(platform: string) {
+    const showOpenDialog = vi.fn()
+    setEnv({
+      platform,
+      dialog: { showOpenDialog },
+      i18n: { getTranslator: () => (key: string) => key }
+    } as unknown as Environment)
+
+    openImportDialog()
+
+    return showOpenDialog.mock.calls[0]![0] as { properties: Array<string> }
+  }
+
+  it('offers files and folders in one dialog on macOS', () => {
+    expect(openDialogOn('darwin').properties).toEqual([
+      'openFile',
+      'openDirectory',
+      'multiSelections'
+    ])
+  })
+
+  it.each(['win32', 'linux'])('offers only files on %s', platform => {
+    expect(openDialogOn(platform).properties).toEqual(['openFile', 'multiSelections'])
+  })
 })
 
 describe('previewImport', () => {

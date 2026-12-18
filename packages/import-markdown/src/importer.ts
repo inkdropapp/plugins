@@ -6,8 +6,6 @@ import { getEnv, t } from './env.js'
 
 const { Book } = models
 
-const isMacOS = process.platform === 'darwin'
-
 /**
  * Opens the picker for files to import.
  *
@@ -16,6 +14,7 @@ const isMacOS = process.platform === 'darwin'
  * platforms get a files-only dialog here and reach folders through `openImportFolderDialog`.
  */
 export function openImportDialog() {
+  const isMacOS = getEnv().platform === 'darwin'
   const properties = isMacOS
     ? ['openFile', 'openDirectory', 'multiSelections']
     : ['openFile', 'multiSelections']
