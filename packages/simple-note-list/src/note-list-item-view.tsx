@@ -1,39 +1,24 @@
 import type {
   Environment,
   NoteListItemLayout,
-  NoteSearchHighlights,
+  NoteListItemViewProps,
   RelativeDateTimeProps
 } from '@inkdropapp/types'
 import classNames from 'classnames'
-import type { Note, TemplateBookId } from 'inkdrop-model'
+import type { TemplateBookId } from 'inkdrop-model'
 import type React from 'react'
 import { useCallback } from 'react'
 
 import { getEnv } from './env'
-import { useNoteUnread } from './use-note-unread'
 
 const TEMPLATE_BOOK_ID: TemplateBookId = 'template'
 
 const ABSOLUTE_DATE_AFTER_MS = 37 * 24 * 60 * 60 * 1000
 
-interface SimpleNoteListItemViewProps {
-  listSortKey: string
-  note: Note
-  /** Where a keyword search matched the note's title and body */
-  highlights?: NoteSearchHighlights
-  focused: boolean
-  active: boolean
-  onClick?: (e: React.MouseEvent, note: Note) => void
-  onMiddleClick?: (e: React.MouseEvent, note: Note) => void
-  onDblClick?: (e: React.MouseEvent, note: Note) => void
-  onContextMenu?: (e: React.MouseEvent, note: Note) => void
-  onTagListItemClick?: (e: React.MouseEvent, tagId: string) => void
-}
-
 // The components below come from Inkdrop's component registry, looked up on each render so
 // other plugins can replace them; they are not created in render.
 /* oxlint-disable react/static-components */
-export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
+export function SimpleNoteListItemView(props: NoteListItemViewProps) {
   const { components, language } = getEnv()
   const StreamlineIcon = components.getComponentClass('StreamlineIcon')!
   const NoteStatusIcon = components.getComponentClass('NoteStatusIcon')!
@@ -54,6 +39,8 @@ export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
     focused,
     note,
     highlights,
+    unread,
+    flash,
     onClick,
     onDblClick,
     onContextMenu,
@@ -76,7 +63,6 @@ export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
     _conflicts
   } = note
   const isTemplate = bookId === TEMPLATE_BOOK_ID
-  const unread = useNoteUnread(note._id)
 
   const classes = classNames('simple-note-list-item-view', status ? `task-${status}` : '', {
     'is-template': isTemplate,
@@ -125,6 +111,7 @@ export function SimpleNoteListItemView(props: SimpleNoteListItemViewProps) {
       className={classes}
       active={active}
       focused={focused}
+      flash={flash}
       unread={unread}
       onClick={handleClick}
       onContextMenu={handleContextMenu}
