@@ -18,6 +18,13 @@
         "caughtErrorsIgnorePattern": "^_"
       }
     ],
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "process",
+        "message": "Plugins must run without Node. Use `env.platform` for the platform."
+      }
+    ],
     "no-restricted-imports": [
       "error",
       {
@@ -63,6 +70,7 @@
         "tools/**"
       ],
       "rules": {
+        "no-restricted-globals": "off",
         "no-restricted-imports": "off"
       }
     }
