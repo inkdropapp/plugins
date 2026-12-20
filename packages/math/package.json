@@ -29,7 +29,6 @@
   "devDependencies": {
     "@inkdropapp/math": "workspace:^",
     "@inkdropapp/types": "catalog:",
-    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"

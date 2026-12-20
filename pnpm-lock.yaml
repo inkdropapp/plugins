@@ -612,9 +612,6 @@ importers:
       '@inkdropapp/types':
         specifier: 'catalog:'
         version: 0.3.0-beta.3
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -757,9 +754,6 @@ importers:
       '@inkdropapp/types':
         specifier: 'catalog:'
         version: 0.3.0-beta.3
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -778,9 +772,6 @@ importers:
       '@inkdropapp/types':
         specifier: 'catalog:'
         version: 0.3.0-beta.3
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -820,9 +811,6 @@ importers:
       '@marp-team/marp-core':
         specifier: ^4.4.0
         version: 4.4.0
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -888,9 +876,6 @@ importers:
       '@inkdropapp/types':
         specifier: 'catalog:'
         version: 0.3.0-beta.3
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
