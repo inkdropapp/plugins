@@ -5,7 +5,7 @@ import { getEnv } from './env'
 
 export const __PackageName__MessageDialog: React.FC = () => {
   const modal = useModal()
-  const Dialog = inkdrop.components.getComponentClass('Dialog') as DialogClass
+  const Dialog = getEnv().components.getComponentClass('Dialog') as DialogClass
 
   const toggle = useCallback(() => {
     modal.show()
