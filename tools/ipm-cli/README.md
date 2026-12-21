@@ -105,7 +105,7 @@ Generates code scaffolding for a new Inkdrop **package** or **theme** in a new `
 
 Types (`-t, --type`):
 
-- `package` (default) — a TypeScript plugin built with [tsdown](https://tsdown.dev/) and typed with [`@inkdropapp/types`](https://github.com/inkdropapp/types).
+- `package` (default) — a TypeScript plugin built as an ES module with [tsdown](https://tsdown.dev/) and typed with [`@inkdropapp/types`](https://github.com/inkdropapp/types). It needs Inkdrop 6.5.0 or later.
 - `theme` — a single theme that styles the app UI, the editor (CodeMirror) syntax, and the Markdown preview. Ships `styles/{ui,syntax,preview}.css` (each wrapped in its `@layer`) and `@inkdropapp/theme-dev-helpers`; `ipm publish` runs `generate-palette` to emit `palette.json`.
 
 A theme's light/dark appearance (written to `themeAppearance` in `package.json`) is read from the name when it contains `light` or `dark`, otherwise you're asked. Run `ipm init` with no name for an interactive wizard that prompts for the name, type, and (for a theme) appearance.
@@ -116,7 +116,7 @@ Then follow the printed next steps, for example:
 cd my-plugin
 npm install
 npm run build
-ipm link # symlink into Inkdrop for local testing
+ipm link --dev # symlink into Inkdrop's dev packages, loaded when Development Mode is on
 ```
 
 #### Link a package for development
@@ -144,7 +144,7 @@ ipm link -n my-plugin
 ipm link ./path/to/package -d -n my-plugin
 ```
 
-Creates a symlink from the Inkdrop packages directory to a local package directory, enabling local plugin development. The `--dev` flag links to `dev/packages` instead of `packages`, which is useful for developing plugins without affecting your stable setup. The package name is read from `package.json` in the linked directory, or falls back to the directory name.
+Creates a symlink from the Inkdrop packages directory to a local package directory, enabling local plugin development. The `--dev` flag links to `dev/packages` instead of `packages`, which is useful for developing plugins without affecting your stable setup. A plugin that is an ES module must be linked with `--dev`: Inkdrop loads its code only from `dev/packages`. The package name is read from `package.json` in the linked directory, or falls back to the directory name.
 
 #### Search for packages
 
