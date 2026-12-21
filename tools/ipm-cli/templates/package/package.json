@@ -16,7 +16,7 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@inkdropapp/types": "^0.1.1",
+    "@inkdropapp/types": "^0.3.0",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "tsdown": "^0.23.1",
