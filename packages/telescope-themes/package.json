@@ -39,7 +39,7 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "inkdrop": "^6.0.0"
+    "inkdrop": "^6.5.0"
   },
   "configSchema": {
     "lightTheme": {

@@ -39,7 +39,7 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "inkdrop": "^6.x"
+    "inkdrop": "^6.5.0"
   },
   "styleSheets": [
     "styles/toc.css"
