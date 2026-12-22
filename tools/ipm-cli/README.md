@@ -146,6 +146,23 @@ ipm link ./path/to/package -d -n my-plugin
 
 Creates a symlink from the Inkdrop packages directory to a local package directory, enabling local plugin development. The `--dev` flag links to `dev/packages` instead of `packages`, which is useful for developing plugins without affecting your stable setup. A plugin that is an ES module must be linked with `--dev`: Inkdrop loads its code only from `dev/packages`. The package name is read from `package.json` in the linked directory, or falls back to the directory name.
 
+#### Unlink a package
+
+```bash
+# Unlink the package in the current directory
+ipm unlink
+
+# Unlink a package by name
+ipm unlink my-plugin
+
+# Remove a link created with `ipm link --dev`
+ipm unlink my-plugin --dev
+# or
+ipm unlink my-plugin -d
+```
+
+Removes the symlink created by `ipm link`. Your source directory is left alone, and an installed package is never removed. If you linked with `--name`, pass that name.
+
 #### Search for packages
 
 ```bash

@@ -327,6 +327,22 @@ export async function main() {
     })
 
   program
+    .command('unlink [package]')
+    .description('Remove the symlink of a linked package (default: the current directory)')
+    .option('-d, --dev', 'Unlink from dev/packages')
+    .action(async (packageName: string | undefined, options: { dev?: boolean }) => {
+      const ipm = getIPM(await ensureAuthenticated())
+
+      try {
+        const linkPath = await ipm.unlink(packageName, { dev: options.dev })
+        console.log(chalk.green(`✓ Removed the link ${linkPath}`))
+      } catch (error) {
+        console.error(chalk.red('Failed to unlink package:'), formatError(error))
+        process.exit(1)
+      }
+    })
+
+  program
     .command('search <query>')
     .description('Search for packages')
     .action(async (query: string) => {
@@ -406,8 +422,7 @@ export async function main() {
           console.log(chalk.cyan(`Publishing package${pathStr}...`))
         }
 
-        // Type assertion needed as the type definition is outdated but the README shows path is supported
-        await ipm.publish({ dryrun: options.dryRun || false, path } as any)
+        await ipm.publish({ dryrun: options.dryRun || false, path })
 
         if (options.dryRun) {
           console.log(chalk.green('✓ Dry-run completed successfully!'))

@@ -985,8 +985,8 @@ importers:
   tools/ipm-cli:
     dependencies:
       '@inkdropapp/ipm':
-        specifier: ^1.1.6
-        version: 1.1.6(debug@4.4.3)
+        specifier: ^1.2.0
+        version: 1.2.0(debug@4.4.3)
       '@inkdropapp/logger':
         specifier: ^4.0.0
         version: 4.0.0
@@ -1090,8 +1090,8 @@ packages:
   '@inkdropapp/css@0.12.0':
     resolution: {integrity: sha512-LjeMoodcZi6DcauYihgxZHItrnC+tTorwAY9llSRerViG5wsT+GJ/Fw0OmUSGfn74db1hcFgZ5bpDlBwkBEkHw==}
 
-  '@inkdropapp/ipm@1.1.6':
-    resolution: {integrity: sha512-cVRi/dAIb012hmTwVBVlhMijn8hIAdw1QWnRgRTLgHKO1D+UU61W9W24h3ILqRP3gd/k+Za4TzADKqzvkUWJ1Q==}
+  '@inkdropapp/ipm@1.2.0':
+    resolution: {integrity: sha512-JOD1tzqxBP6X3MZ19Hv5q7UECydhY5/g/ubRnEOIgPvNhiZYpEzNO9fXaJAYwTQQagax+Quvt/q0yuaY0nDhBw==}
     engines: {node: '>=22'}
 
   '@inkdropapp/logger@4.0.0':
@@ -2161,8 +2161,8 @@ packages:
     resolution: {integrity: sha512-vXoV9PjKHEednCUu01e98TkImxy67e3BJXbTIOmIq4Hyzw3IAwYRcuPkfeTzJzwyyts4kjuA73x+pWJLc4f86A==}
     engines: {node: ^22.18.0 || >=24.0.0}
 
-  inkdrop-consts@3.3.0:
-    resolution: {integrity: sha512-M/TQ+izuMjkdXOHyJlTIbs7kXyZARE7KilXsLwG7KpcN6zpsFcpQXFpGCJfcHW/ouUi+ckLJQAPVu50xi8r2Yg==}
+  inkdrop-consts@3.4.0:
+    resolution: {integrity: sha512-FfQFzE3dnqxccGbq+w8ys+2nsiMAO+Ejr5ebYpelalkjLLUQGxZfRiR+s4Mz93pH7sKWk/pXVBRh2jkC7FYx5Q==}
 
   inkdrop-model@2.14.1:
     resolution: {integrity: sha512-c4tkQmaSQDcQzBGQaMgEtkbxUTOyUC6xMEx8N3UUB8o+usaYZpBVp2ma8BunBGhG2kEMy1t0qxWcC0emXo5vfw==}
@@ -2930,12 +2930,12 @@ snapshots:
     transitivePeerDependencies:
       - ajv
 
-  '@inkdropapp/ipm@1.1.6(debug@4.4.3)':
+  '@inkdropapp/ipm@1.2.0(debug@4.4.3)':
     dependencies:
       '@inkdropapp/logger': 4.0.0
       axios: 1.22.0(debug@4.4.3)
       form-data: 4.0.6
-      inkdrop-consts: 3.3.0
+      inkdrop-consts: 3.4.0
       semver: 7.8.6
       tar: 8.1.3
     transitivePeerDependencies:
@@ -3651,7 +3651,7 @@ snapshots:
 
   import-without-cache@0.4.1: {}
 
-  inkdrop-consts@3.3.0: {}
+  inkdrop-consts@3.4.0: {}
 
   inkdrop-model@2.14.1: {}
 

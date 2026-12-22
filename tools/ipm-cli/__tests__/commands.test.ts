@@ -17,7 +17,7 @@ vi.mock('../src/ipm.js', () => ({ getIPM: vi.fn() }))
 
 const ACCESS_KEY = { accessKeyId: 'id', secretAccessKey: 'secret' }
 
-const ipm = { install: vi.fn(), update: vi.fn(), unpublish: vi.fn() }
+const ipm = { install: vi.fn(), update: vi.fn(), unlink: vi.fn(), unpublish: vi.fn() }
 
 function setStdinIsTTY(isTTY: boolean) {
   Object.defineProperty(process.stdin, 'isTTY', { value: isTTY, configurable: true })
@@ -59,6 +59,24 @@ describe('commands without a terminal', () => {
     await runCommand('update', 'my-plugin')
 
     expect(ipm.update).toHaveBeenCalled()
+  })
+
+  it('unlinks a package by name from dev/packages', async () => {
+    await runCommand('unlink', 'my-plugin', '--dev')
+
+    expect(ipm.unlink).toHaveBeenCalledWith('my-plugin', { dev: true })
+  })
+
+  it('unlinks the package in the current directory when the name is omitted', async () => {
+    await runCommand('unlink')
+
+    expect(ipm.unlink).toHaveBeenCalledWith(undefined, { dev: undefined })
+  })
+
+  it('exits with an error when unlinking fails', async () => {
+    ipm.unlink.mockRejectedValueOnce(new Error('No linked package found'))
+
+    await expect(runCommand('unlink', 'my-plugin')).rejects.toThrow('process.exit:1')
   })
 
   it('refuses to unpublish, because it cannot ask for confirmation', async () => {
