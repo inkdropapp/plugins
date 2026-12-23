@@ -153,11 +153,7 @@ export function SimpleNoteListItemView(props: NoteListItemViewProps) {
           <TagList tagIds={tags} onClickItem={onTagListItemClick} />
         </NoteListItemLayout.Meta>
         {highlights && (
-          <NoteListItemSummaryView
-            revId={_rev || ''}
-            body={body}
-            highlights={highlights.bodyHighlights}
-          />
+          <NoteListItemSummaryView body={body} highlights={highlights.bodyHighlights} />
         )}
       </NoteListItemLayout.Description>
     </NoteListItemLayout>
