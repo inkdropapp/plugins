@@ -8,7 +8,7 @@ export type { MermaidButtonProps }
 
 export interface MermaidDiagramProps extends Pick<
   UseMermaidRenderingOptions,
-  'themeRevision' | 'themeSwapDelayMs' | 'math'
+  'themeRevision' | 'themeSwapDelayMs' | 'math' | 'images'
 > {
   /** The diagram source (the body of a ```mermaid fenced block). */
   code: string
@@ -69,7 +69,8 @@ export const MermaidDiagram: React.FC<MermaidDiagramProps> = ({
   onExpand,
   themeRevision,
   themeSwapDelayMs,
-  math
+  math,
+  images
 }) => {
   const { error, containerRef, getZoom, zoomable } = useMermaidRendering(code, {
     printMode,
@@ -77,7 +78,8 @@ export const MermaidDiagram: React.FC<MermaidDiagramProps> = ({
     fill,
     themeRevision,
     themeSwapDelayMs,
-    math
+    math,
+    images
   })
   const controls = useZoomControls(getZoom)
 

@@ -78,6 +78,11 @@ export interface UseMermaidRenderingOptions {
    * `createKatexMath`.
    */
   math?: MathResolver
+  /**
+   * Draw the images a diagram refers to. They load from any host, so turn this
+   * off where readers view diagrams written by other people.
+   */
+  images?: boolean
 }
 
 /**
@@ -100,7 +105,8 @@ export const useMermaidRendering = (
     fill = false,
     themeRevision,
     themeSwapDelayMs = DEFAULT_THEME_SWAP_DELAY_MS,
-    math
+    math,
+    images = true
   }: UseMermaidRenderingOptions = {}
 ) => {
   const [error, setError] = useState<Error | null>(null)
@@ -139,6 +145,7 @@ export const useMermaidRendering = (
     () => ({
       ...RENDER_OPTIONS,
       math,
+      images,
       zoom: zoomEnabled ? (fill ? FILL_ZOOM_OPTIONS : INLINE_ZOOM_OPTIONS) : false,
       onRender: result => {
         relayout(result)
@@ -146,7 +153,7 @@ export const useMermaidRendering = (
       },
       onError: err => setError(toError(err))
     }),
-    [zoomEnabled, fill, math, relayout]
+    [zoomEnabled, fill, math, images, relayout]
   )
 
   useEffect(() => {

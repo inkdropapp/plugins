@@ -72,6 +72,7 @@ function Diagram({ code }: { code: string }) {
 | `fill`             | `false` | Fit the diagram to its container in both axes, make any diagram zoomable, and keep the toolbar visible. For full-screen / lightbox shells.      |
 | `center`           | `false` | Centre the drawing horizontally on its canvas instead of aligning it to the left. A `fill` diagram is always centred.                           |
 | `math`             | —       | Typesets `$$...$$` in labels; without it they show the TeX source. See [Math](#math).                                                           |
+| `images`           | `true`  | Draw the images a diagram refers to. They load from any host, so turn this off where readers view diagrams written by other people.             |
 | `themeRevision`    | —       | Any value that changes when the host's theme changes; re-measures labels in the new theme's font.                                               |
 | `themeSwapDelayMs` | `400`   | Wait before re-measuring, so the new theme's stylesheet has swapped in. Set `0` for synchronous theme swaps.                                    |
 | `onExpand`         | —       | When set, the toolbar shows an expand button that calls this.                                                                                   |
